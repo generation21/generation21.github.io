@@ -429,6 +429,32 @@ section {
     text-align: center;
 }
 
+/* 세로 화면 여러 장을 한 줄에 나란히 둔다 (같은 기능의 결과를 견줄 때) */
+.prose figure.screens {
+    margin: 28px 0;
+}
+
+.prose figure.screens > div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.prose figure.screens img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.prose figure.screens figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
 .prose blockquote {
     margin: 20px 0;
     padding: 4px 0 4px 16px;

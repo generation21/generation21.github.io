@@ -62,6 +62,7 @@ job마다 거치는 단계는 아래와 같습니다. 영상 편지 ①은 「�
 - 요청이 오면 모델 전략마다 이 스킨에서 쓸 수 있는지 확인하고, 쓸 수 있는 모델만 남겨 비율을 다시 맞춘 뒤 뽑습니다.
 - Z-Image-Turbo가 뽑혔는데 그 캐릭터·스킨의 LoRA가 없으면 Anima로 넘깁니다. LoRA가 없는 조합에서 생성이 실패하던 문제에 대응한 것입니다.
 - 한 Builder에 몰려 있던 애셋·모델·프롬프트 로딩을 셋으로 나누고, 모델 전략과 프롬프트 생성기는 registry에 등록해 찾게 했습니다. 이후 Anima는 전략·프롬프트 생성기·워크플로를 하나씩 더하는 식으로 넣었습니다.
+- 기본 화풍 말고도 SD(2D)·넨도로이드(3D 피규어) 스타일을 같은 확률표에서 함께 뽑습니다. Z-Image-Turbo는 스타일마다 캐릭터 LoRA를 따로 두고, Anima는 넨도로이드에 피규어 LoRA를 더합니다.
 - 월별 이벤트 스킨 15종의 LoRA 트리거와 프롬프트를 연결했고, 이벤트 프롬프트는 YAML 파일명을 키로 찾게 했습니다. 스타일 LoRA를 더할 때는 기존 선물의 프롬프트·LoRA·난수 소비를 바꾸지 않았습니다 (커밋 기록).
 
 ### 2. 캐릭터 일관성을 기준으로 이미지 모델을 바꿔 왔다
@@ -76,9 +77,15 @@ job마다 거치는 단계는 아래와 같습니다. 영상 편지 ①은 「�
 
 지금은 Anima를 주로 씁니다.
 
-<figure class="screen">
-    <img src="/image/work/gift-generation/gift-halloween.webp" alt="추억 뷰어에서 연 선물 이미지. 마녀 모자를 쓴 캐릭터가 할로윈 의상을 입고 검은 고양이를 안고 웃는다. 아래에 다이아 10개로 Live Wall Paper를 만드는 버튼이 있다." width="554" height="1200" loading="lazy" />
-    <figcaption>할로윈 의상 선물 이미지와 라이브 배경화면 버튼 (2026.11)</figcaption>
+캐릭터 LoRA의 학습 데이터도 새 이미지 편집 모델로 만들었습니다. Qwen Image Edit 2511이나 Qwen Image 2.1 같은 모델이 나오면 그것으로 캐릭터마다 각도·포즈 등을 달리한 이미지를 20~30장쯤 뽑고, 품질이 좋은 것만 남겨 학습했습니다.
+
+<figure class="screens">
+    <div>
+        <img src="/image/work/gift-generation/gift-halloween.webp" alt="기본 화풍 선물 이미지. 마녀 모자를 쓴 캐릭터가 할로윈 의상을 입고 검은 고양이를 안고 웃는다. 아래에 다이아 10개로 Live Wall Paper를 만드는 버튼이 있다." width="554" height="1200" loading="lazy" />
+        <img src="/image/work/gift-generation/gift-sd.webp" alt="SD 2D 스타일 선물 이미지. 머리가 크게 그려진 캐릭터가 세일러 옷과 베레모 차림으로 풀밭에 앉아 책을 읽는다." width="554" height="1200" loading="lazy" />
+        <img src="/image/work/gift-generation/gift-nendoroid.webp" alt="넨도로이드 3D 피규어 스타일 선물 이미지. 안경과 수염의 캐릭터가 흰 옷을 입고 호숫가 나무 아래에 앉아 있다." width="554" height="1200" loading="lazy" />
+    </div>
+    <figcaption>추억 뷰어의 선물 이미지: 기본 화풍(할로윈 의상) · SD 2D · 넨도로이드 3D (2026.11)</figcaption>
 </figure>
 
 ### 3. 선물 이미지를 움직이는 배경화면으로
@@ -124,4 +131,4 @@ job마다 거치는 단계는 아래와 같습니다. 영상 편지 ①은 「�
 ## 한계
 
 - 생성 건수, 실패율, 스킨별 사용량 같은 운영 지표가 없습니다. 모델을 바꿀 때마다 품질이나 실패가 얼마나 달라졌는지도 측정하지 못했습니다.
-- 캐릭터 LoRA와 음성 모델의 학습 기록은 주간 보고뿐이라 이 사례에서는 다루지 않았습니다.
+- 음성 모델 학습 과정은 이 사례에서 다루지 않았습니다.
