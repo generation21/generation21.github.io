@@ -26,3 +26,6 @@ package-lock.json
 package.json
 # astro
 .astro/
+
+# 제출용 PDF (npm run pdf)
+/pdf

@@ -13,6 +13,7 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # dist/ 에 정적 파일 생성
 npm run preview  # 빌드 결과 미리보기
+npm run pdf      # 빌드 후 /print/ 를 로컬 Chrome 으로 pdf/홍승범_포트폴리오.pdf 에 저장 (git 제외)
 ```
 
 Node 22.23.4 이상 (`.nvmrc`, Astro 7 요구). CI 는 `withastro/action` 기본값인 Node 24 로 빌드한다. 테스트·린트는 없다. 포맷은 Prettier `tabWidth: 4` (`.prettierrc.json`).
@@ -39,7 +40,7 @@ PR 전에 `npm run build` 를 통과시킨다. 모든 변경에 해당하는 유
 
 ## 구조
 
-페이지는 둘뿐이다 — 한 페이지에 모든 섹션을 그리는 `src/pages/index.astro` 와 대표 사례 상세 `src/pages/work/[slug].astro`. 공통 껍데기와 상단 내비(`/#work`·`/#experience`·`/#projects`·`/#papers`)는 `src/layouts/Base.astro`.
+페이지는 셋이다 — 한 페이지에 모든 섹션을 그리는 `src/pages/index.astro`, 대표 사례 상세 `src/pages/work/[slug].astro`, 그리고 URL 을 받지 않는 지원서에 낼 PDF 원본 `src/pages/print.astro`(소개·경력·대표 사례 전문·프로젝트·논문을 A4 한 문서로, 화면 내비에 없음). 홈과 인쇄 페이지는 소개 `src/components/Intro.astro` 와 섹션 목록 `src/data/sections.ts` 를 함께 쓴다. 공통 껍데기와 상단 내비(`/#work`·`/#experience`·`/#projects`·`/#papers`)는 `src/layouts/Base.astro`.
 
 내용은 두 갈래로 들어온다.
 
@@ -49,8 +50,8 @@ PR 전에 `npm run build` 를 통과시킨다. 모든 변경에 해당하는 유
 여러 파일을 함께 봐야 하는 연결:
 
 - 사례의 `replaces` 는 `projects.json` 항목의 `title` 과 **글자 그대로** 같아야 한다. 같은 항목은 아래 프로젝트 아카이브에서 빠진다 (사례로 승격된 프로젝트가 두 번 나오지 않게). 프로젝트 제목을 바꾸면 이 값도 같이 바꾼다.
-- `projects.json` 의 `category` 는 `index.astro` 의 `categories` 키(`LLM-Service`·`AI-Serving`·`Game`·`AI-Research`·`Web-Application`) 중 하나여야 하고, `papers.json` 은 `Paper`·`AI-Challenge` 중 하나다. 목록에 없는 키는 조용히 화면에서 사라진다. 새 분류는 `index.astro` 에 먼저 추가한다.
-- 기술 목록 필드명은 `teckStack` (오타지만 `index.astro` 가 이 이름으로 읽는다). 고치려면 데이터와 페이지를 함께 바꾼다.
+- `projects.json` 의 `category` 는 `src/data/sections.ts` 의 `categories` 키(`LLM-Service`·`AI-Serving`·`Game`·`AI-Research`·`Web-Application`) 중 하나여야 하고, `papers.json` 은 `Paper`·`AI-Challenge` 중 하나다. 목록에 없는 키는 조용히 화면에서 사라진다. 새 분류는 `sections.ts` 에 먼저 추가한다.
+- 기술 목록 필드명은 `teckStack` (오타지만 `index.astro`·`print.astro` 가 이 이름으로 읽는다). 고치려면 데이터와 페이지를 함께 바꾼다.
 - 데이터의 `image` 필드와 `public/image/` 의 그림은 지금 `index.astro` 가 그리지 않는다.
 - 예전 CRA 시절 경로(`/home`·`/about`·`/projects`·`/papers`)는 `astro.config.mjs` 의 `redirects` 가 홈의 각 섹션으로 보낸다. GitHub Pages 에는 서버 리다이렉트가 없어 즉시 이동하는 HTML 로 만들어진다.
 

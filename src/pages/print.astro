@@ -1,0 +1,369 @@
+---
+// 제출용 PDF 원본. URL 을 받지 않는 지원서에 파일로 내려고 모든 섹션과 대표 사례 전문을 한 페이지에 모은다.
+// `npm run pdf` 가 이 페이지를 Chrome 으로 A4 PDF 로 저장한다.
+import { render } from "astro:content";
+import "../styles/global.css";
+import Intro from "../components/Intro.astro";
+import { contacts } from "../data/contacts";
+import { getSections } from "../data/sections";
+
+const { work, detailPages, archive, paperGroups, experience } =
+    await getSections();
+const cases = await Promise.all(
+    work.map(async (w) => ({ ...w, Content: (await render(w)).Content })),
+);
+// PDF 안에서 눌렀을 때 공개 사이트로 가도록 사이트 안 주소는 절대 주소로 바꾼다
+const abs = (path: string) => new URL(path, Astro.site).href;
+const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
+---
+
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>홍승범 포트폴리오</title>
+    </head>
+    <body>
+        <header class="print-header">
+            <strong>홍승범</strong>
+            <span>
+                {
+                    contacts.map((c) => (
+                        <a href={c.href}>{display(c.href)}</a>
+                    ))
+                }
+                <a href={abs("/")}>{display(abs("/"))}</a>
+            </span>
+        </header>
+
+        <Intro />
+
+        <section>
+            <h2 class="section-title">경력 · 학력</h2>
+            <ul class="timeline">
+                {
+                    experience.map((e) => (
+                        <li>
+                            <span class="muted">{e.time}</span>
+                            <h3>
+                                {e.title}
+                                <span class="role">{e.role}</span>
+                            </h3>
+                            <p>{e.description}</p>
+                        </li>
+                    ))
+                }
+            </ul>
+        </section>
+
+        <section>
+            <h2 class="section-title">대표 사례</h2>
+            <ol class="toc">
+                {
+                    cases.map((w) => (
+                        <li>
+                            <a href={`#${w.id}`}>{w.data.title}</a>
+                            <span class="muted">
+                                {w.data.company} · {w.data.period}
+                            </span>
+                        </li>
+                    ))
+                }
+            </ol>
+        </section>
+
+        {
+            cases.map(({ id, data, Content }) => (
+                <section class="case" id={id}>
+                    <p class="section-title">대표 사례</p>
+                    <div class="case-header">
+                        <h1>{data.title}</h1>
+                        <p class="muted">
+                            {data.company} · {data.period} · {data.role}
+                        </p>
+                        <p class="summary">{data.summary}</p>
+                        <div class="case-highlights">
+                            <ul>
+                                {data.highlights.map((h) => (
+                                    <li>{h}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                    <article class="prose">
+                        <Content />
+                        <h2>기술</h2>
+                        <ul class="tags">
+                            {data.stack.map((s) => (
+                                <li>{s}</li>
+                            ))}
+                        </ul>
+                    </article>
+                </section>
+            ))
+        }
+
+        <section class="case">
+            <h2 class="section-title">그 밖의 프로젝트</h2>
+            {
+                archive.map((group) => (
+                    <div class="list-group">
+                        <h3>{group.label}</h3>
+                        <ul class="rows">
+                            {group.items.map((p) => (
+                                <li>
+                                    <span class="when">{p.time}</span>
+                                    <span class="what">
+                                        {detailPages.has(p.title) ? (
+                                            <a
+                                                href={abs(
+                                                    detailPages.get(p.title)!,
+                                                )}
+                                            >
+                                                {p.title} →
+                                            </a>
+                                        ) : p.link ? (
+                                            <a href={p.link}>{p.title}</a>
+                                        ) : (
+                                            p.title
+                                        )}
+                                        {p.summary && (
+                                            <span class="desc">
+                                                {p.summary}
+                                            </span>
+                                        )}
+                                        <span class="sub">
+                                            {p.task} · {p.from}
+                                        </span>
+                                        <span class="sub">
+                                            {p.teckStack.join(", ")}
+                                        </span>
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </section>
+
+        <section>
+            <h2 class="section-title">논문 · 챌린지</h2>
+            {
+                paperGroups.map((group) => (
+                    <div class="list-group">
+                        <h3>{group.label}</h3>
+                        <ul class="rows">
+                            {group.items.map((p) => (
+                                <li>
+                                    <span class="when">{p.from}</span>
+                                    <span class="what">
+                                        <a href={p.link}>{p.title.trim()}</a>
+                                        {p.task && (
+                                            <span class="sub">{p.task}</span>
+                                        )}
+                                        {p.summary && (
+                                            <span class="desc">
+                                                {p.summary}
+                                            </span>
+                                        )}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </section>
+    </body>
+</html>
+
+<style is:global>
+    /* 화면 테마와 상관없이 흰 종이에 찍는다 */
+    :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --text: #1c1c1e;
+        --muted: #6b6b70;
+        --line: #e6e3dc;
+        --accent: #3b5bdb;
+        --accent-soft: #edf1ff;
+    }
+
+    @page {
+        size: A4;
+        margin: 16mm 17mm 18mm;
+    }
+
+    /* rem 으로 잡힌 크기도 종이 비율로 함께 줄인다 */
+    html {
+        font-size: 10pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body {
+        max-width: 176mm;
+        margin: 0 auto;
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+
+    .print-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+        font-size: 8.5pt;
+    }
+
+    .print-header strong {
+        font-size: 10pt;
+    }
+
+    .print-header span {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+    }
+
+    .hero {
+        margin-top: 18px;
+    }
+
+    .hero h1 {
+        margin-bottom: 12px;
+        font-size: 18pt;
+    }
+
+    .hero .lead {
+        margin-bottom: 12px;
+    }
+
+    .proof {
+        gap: 6px;
+        margin-bottom: 0;
+    }
+
+    /* 연락처는 위 머리글에 주소째 있다 */
+    .hero .links {
+        display: none;
+    }
+
+    section {
+        margin-top: 24px;
+    }
+
+    .section-title {
+        margin-bottom: 14px;
+    }
+
+    .timeline {
+        gap: 12px;
+    }
+
+    .toc {
+        break-inside: avoid;
+        margin: 0;
+        padding-left: 20px;
+    }
+
+    .toc li + li {
+        margin-top: 2px;
+    }
+
+    .toc .muted {
+        margin-left: 8px;
+        font-size: 8.5pt;
+    }
+
+    /* 사례·아카이브는 새 쪽에서 시작한다 */
+    .case {
+        break-before: page;
+        margin-top: 0;
+    }
+
+    .case-header {
+        margin-top: 0;
+    }
+
+    .case-header h1 {
+        margin-top: 0;
+        font-size: 16pt;
+    }
+
+    .case-header .summary {
+        font-size: 10.5pt;
+    }
+
+    .prose {
+        margin-top: 24px;
+    }
+
+    .prose h2 {
+        margin: 28px 0 8px;
+        font-size: 12.5pt;
+    }
+
+    .prose h3 {
+        margin: 20px 0 6px;
+        font-size: 10.5pt;
+    }
+
+    h1,
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    li,
+    tr,
+    figure,
+    blockquote,
+    .case-highlights,
+    .rows li,
+    .timeline li,
+    .prose p:has(> img) {
+        break-inside: avoid;
+    }
+
+    /* 인쇄 폭은 고정이라 가로 스크롤 대신 폭에 맞춘다 */
+    .prose img[src$=".svg"] {
+        width: auto;
+        max-width: 100%;
+        min-width: 0;
+        /* 키 큰 다이어그램이 통째로 다음 쪽으로 밀려 빈칸이 생기지 않게 높이를 묶는다 */
+        max-height: 120mm;
+        margin: 0 auto;
+    }
+
+    .prose table {
+        display: table;
+    }
+
+    .prose th,
+    .prose td {
+        white-space: normal;
+    }
+
+    /* 세로 게임 화면은 오른쪽에 작게 띄워 다음 본문이 옆으로 흐르게 한다 (쪽 넘김 빈칸 방지) */
+    .prose figure.screen {
+        float: right;
+        width: 130px;
+        margin: 4px 0 12px 20px;
+    }
+
+    .rows li {
+        grid-template-columns: 8rem 1fr;
+        padding: 8px 0;
+    }
+
+    a:hover {
+        text-decoration: none;
+    }
+</style>
