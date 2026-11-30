@@ -176,7 +176,7 @@
         "category": "Web-Application"
     },
     {
-        "title": "Text to Image Translation 용 Tag(Keyword) 생성기",
+        "title": "Text to Image Translation용 Tag(Keyword) 생성기",
         "time": "2023.6 - 2023.6",
         "task": "Tag(Keyword) Generator",
         "image": "image/project/ai-serving/tag-generator.png",
@@ -222,7 +222,7 @@
     {
         "title": "생성 모델로 추출한 아이템 이미지 레이어 분리",
         "time": "2022.12 - 2023.3",
-        "task": "layer seperation",
+        "task": "layer separation",
         "image": "image/project/ai-serving/eye_seperate.png",
         "teckStack": [
             "super resolution",
@@ -268,7 +268,7 @@
         "task": "Phase Recognition",
         "image": "image/project/ai-research/SBAProject.jpeg",
         "teckStack": ["pytorch", "socket", "pyQt5"],
-        "summary": "국가정책연구 과제. 로봇 위암 절제술 중 위 주변 혈관을 자르는 단계를 SlowFast로 인식하고(6개 class, 검증 Accuracy 90.56), 현재 단계를 socket으로 수술 내비게이션 프로그램에 실시간 전달했습니다. 모델의 class가 화면에서 수술적 의미와 맞지 않아 수술실 간호사와 class를 다시 정의했습니다.",
+        "summary": "국가정책연구 과제. 로봇 위암 절제술 중 위 주변 혈관을 자르는 단계를 SlowFast로 인식하고(6개 class, 검증 Accuracy 90.56), 현재 단계를 socket으로 수술 내비게이션 프로그램에 실시간 전달했습니다. 모델의 class와 내비게이션 화면의 수술적 의미가 맞지 않아, 수술실 간호사와 class를 다시 정의했습니다.",
         "from": "hutom",
         "category": "AI-Research"
     },
@@ -278,7 +278,7 @@
         "task": "action recognition",
         "image": "image/project/ai-research/Pose_estimation.png",
         "teckStack": ["OpenPose", "pose estimation", "LSTM", "python"],
-        "summary": "노인 복지 회관 등에서 11개 동작 데이터를 직접 모아, OpenPose skeleton과 LSTM으로 동작을 인식하고 출력 확률에 임계값을 두어 이상 상태를 가렸습니다. class별 70% 이상, 평균 86%.",
+        "summary": "노인 복지 회관 등에서 11개 동작 데이터를 직접 모아, OpenPose skeleton과 LSTM으로 동작을 인식하고 출력 확률에 임계값을 두어 이상 상태를 가려냈습니다. class별 70% 이상, 평균 86%.",
         "from": "inha",
         "category": "AI-Research"
     },
