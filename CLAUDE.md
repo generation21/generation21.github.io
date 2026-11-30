@@ -13,7 +13,7 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # dist/ 에 정적 파일 생성
 npm run preview  # 빌드 결과 미리보기
-npm run pdf      # 빌드 후 /print/ 를 로컬 Chrome 으로 pdf/홍승범_포트폴리오.pdf 에 저장 (git 제외)
+npm run pdf      # 빌드 후 /print/ 를 로컬 Chrome 으로 public/portfolio.pdf 에 저장 (홈의 PDF 다운로드 링크)
 ```
 
 Node 22.23.4 이상 (`.nvmrc`, Astro 7 요구). CI 는 `withastro/action` 기본값인 Node 24 로 빌드한다. 테스트·린트는 없다. 포맷은 Prettier `tabWidth: 4` (`.prettierrc.json`).
@@ -31,6 +31,7 @@ Node 22.23.4 이상 (`.nvmrc`, Astro 7 요구). CI 는 `withastro/action` 기본
 PR 전에 `npm run build` 를 통과시킨다. 모든 변경에 해당하는 유일한 검사다.
 
 - `src/content/work/*.md` 의 frontmatter 는 빌드 때 `src/content.config.ts` 의 zod 스키마로 검증된다. `highlights` 는 **정확히 3개**여야 하고 필드가 하나라도 빠지면 빌드가 실패한다.
+- 홈에서 내려받는 `public/portfolio.pdf` 는 커밋된 파일이라 빌드가 다시 만들지 않는다. 보이는 내용(`src/content`·`src/data`·소개)을 고쳤으면 `npm run pdf` 로 다시 만들어 같은 PR 에 담는다.
 - JSON 데이터(`src/data/*.json`)에는 스키마가 없다. 필드명이 틀려도 빌드는 통과하고 화면에서만 빠지므로, 데이터를 고쳤으면 `npm run dev` 로 해당 섹션을 눈으로 확인한다.
 
 ## 레이블
