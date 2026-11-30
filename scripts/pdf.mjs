@@ -1,15 +1,16 @@
 // 빌드한 /print/ 페이지를 로컬 Chrome 으로 A4 PDF 한 개로 저장한다.
 // 쓰는 법: npm run pdf  (Chrome 이 기본 위치에 없으면 CHROME_PATH 로 지정)
+// 결과는 public/ 에 두어 사이트의 다운로드 링크(/portfolio.pdf)로 함께 배포된다.
 import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 import { createServer } from "node:http";
-import { mkdirSync, readFileSync, statSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { extname, join, resolve } from "node:path";
 
 const chrome =
     process.env.CHROME_PATH ??
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const out = resolve("pdf/홍승범_포트폴리오.pdf");
+const out = resolve("public/portfolio.pdf");
 const types = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css",
@@ -21,7 +22,6 @@ const types = {
 };
 
 execFileSync("npx", ["astro", "build"], { stdio: "inherit" });
-mkdirSync("pdf", { recursive: true });
 
 // 페이지가 /_astro/·/image/ 를 절대 경로로 읽으므로 file:// 대신 dist 를 잠깐 서버로 띄운다
 const server = createServer((req, res) => {
