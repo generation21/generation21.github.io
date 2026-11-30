@@ -358,6 +358,12 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
         margin: 4px 0 12px 20px;
     }
 
+    .prose figure.screens {
+        width: 420px;
+        margin: 12px auto;
+        break-inside: avoid;
+    }
+
     .rows li {
         grid-template-columns: 8rem 1fr;
         padding: 8px 0;
