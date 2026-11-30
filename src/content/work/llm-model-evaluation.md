@@ -4,7 +4,7 @@ summary: "'이 캐릭터답게 말하는가'를 판단하는 평가 기준을 �
 period: "2025.11 – 2026.10"
 company: "dobby canvas"
 role: "AI Engineer · 평가 설계와 보고"
-order: 2
+order: 3
 replaces: "LLM 캐릭터 대화 모델 평가"
 highlights:
     - "말투·감정·세계관·관계·능동성·응답 길이 6개 항목의 캐릭터 일치 평가표 설계"

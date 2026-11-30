@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" role="img" aria-labelledby="title desc">
+    <title id="title">선물 job 다섯 가지의 생성 단계</title>
+    <desc id="desc">선물 이미지 job은 선물별 확률표로 모델을 고르고, 캐릭터 LoRA가 없으면 Anima로 넘긴 뒤 프롬프트를 만들어 Z-Image-Turbo나 Anima로 이미지를 만든다. 프리스타일은 입력 문장의 비속어를 지우고 LLM이 프롬프트를 확장한 뒤 다시 비속어를 지우고 이미지를 만든다. 선물 영상은 선물 이미지를 보고 LLM이 움직임을 묘사하고 Wan2.2 I2V가 영상을 만든다. 영상 편지 ①은 편지 원문을 문장으로 나눠 편지 전체로 장면 프롬프트를 하나 쓰고, 캐릭터 LoRA로 이미지 한 장, 문장마다 GPT-SoVITS 음성을 만든 뒤 자막 클립을 잇거나 Wan2.2 배경화면 영상에 음성을 입힌다. 영상 편지 ②는 LLM이 최근 대화로 편지를 쓰고 8초 안팎으로 자른 뒤 VoxCPM2 음성, Gemini 3.1 Flash Image 이미지를 만들고 LTX-2.3이 이미지와 음성으로 말하는 영상을 만든다.</desc>
+    <style>
+        text { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; fill: #1c1c1e; }
+        .name { font-size: 15px; font-weight: 600; }
+        .sub { font-size: 13px; fill: #6b6b70; }
+        .legend { font-size: 13px; fill: #6b6b70; }
+        .box { fill: #ffffff; stroke: #6b6b70; stroke-opacity: 0.45; }
+        .img { fill: #edf1ff; stroke: #3b5bdb; }
+        .voice { fill: #ebf8ee; stroke: #2f9e44; }
+        .video { fill: #fff3e6; stroke: #e8590c; }
+        .line { fill: none; stroke: #6b6b70; stroke-width: 1.5; }
+        .head { fill: #6b6b70; }
+        @media (prefers-color-scheme: dark) {
+            text { fill: #ececee; }
+            .sub, .legend { fill: #9a9aa2; }
+            .box { fill: #1c1c1f; stroke: #9a9aa2; }
+            .img { fill: #20253a; stroke: #8ea4ff; }
+            .voice { fill: #1b2a20; stroke: #69db7c; }
+            .video { fill: #2e2219; stroke: #ffa94d; }
+            .line { stroke: #9a9aa2; }
+            .head { fill: #9a9aa2; }
+        }
+    </style>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="head" d="M0 0 L10 5 L0 10 z" />
+        </marker>
+    </defs>
+
+    <!-- 범례 -->
+    <rect class="box" x="164" y="14" width="16" height="16" rx="3" />
+    <text class="legend" x="186" y="27">텍스트 · LLM</text>
+    <rect class="img" x="290" y="14" width="16" height="16" rx="3" />
+    <text class="legend" x="312" y="27">이미지</text>
+    <rect class="voice" x="378" y="14" width="16" height="16" rx="3" />
+    <text class="legend" x="400" y="27">음성</text>
+    <rect class="video" x="452" y="14" width="16" height="16" rx="3" />
+    <text class="legend" x="474" y="27">영상</text>
+
+    <!-- 행 1: 선물 이미지 (y 52) -->
+    <text class="name" x="24" y="80">선물 이미지</text>
+    <text class="sub" x="24" y="100">캐릭터 · 스킨</text>
+    <rect class="box" x="164" y="52" width="118" height="64" rx="8" />
+    <text class="name" x="223" y="75" text-anchor="middle">모델 선택</text>
+    <text class="sub" x="223" y="94" text-anchor="middle">선물별 확률표</text>
+    <text class="sub" x="223" y="110" text-anchor="middle">쓸 수 있는 것만</text>
+    <path class="line" d="M282 84 H300" marker-end="url(#arrow)" />
+    <rect class="box" x="302" y="52" width="118" height="64" rx="8" />
+    <text class="name" x="361" y="75" text-anchor="middle">LoRA 조회</text>
+    <text class="sub" x="361" y="94" text-anchor="middle">캐릭터 · 스킨</text>
+    <text class="sub" x="361" y="110" text-anchor="middle">없으면 Anima로</text>
+    <path class="line" d="M420 84 H438" marker-end="url(#arrow)" />
+    <rect class="box" x="440" y="52" width="118" height="64" rx="8" />
+    <text class="name" x="499" y="75" text-anchor="middle">프롬프트</text>
+    <text class="sub" x="499" y="94" text-anchor="middle">모델별 생성기</text>
+    <text class="sub" x="499" y="110" text-anchor="middle">이벤트 스킨</text>
+    <path class="line" d="M558 84 H576" marker-end="url(#arrow)" />
+    <rect class="img" x="578" y="52" width="118" height="64" rx="8" />
+    <text class="name" x="637" y="75" text-anchor="middle">이미지</text>
+    <text class="sub" x="637" y="94" text-anchor="middle">Z-Image-Turbo</text>
+    <text class="sub" x="637" y="110" text-anchor="middle">Anima</text>
+
+    <!-- 행 2: 프리스타일 (y 136) -->
+    <text class="name" x="24" y="164">프리스타일</text>
+    <text class="sub" x="24" y="184">입력 문장 → 이미지</text>
+    <rect class="box" x="164" y="136" width="118" height="64" rx="8" />
+    <text class="name" x="223" y="159" text-anchor="middle">비속어 제거</text>
+    <text class="sub" x="223" y="178" text-anchor="middle">입력 문장</text>
+    <path class="line" d="M282 168 H300" marker-end="url(#arrow)" />
+    <rect class="box" x="302" y="136" width="118" height="64" rx="8" />
+    <text class="name" x="361" y="159" text-anchor="middle">프롬프트 확장</text>
+    <text class="sub" x="361" y="178" text-anchor="middle">LLM</text>
+    <path class="line" d="M420 168 H438" marker-end="url(#arrow)" />
+    <rect class="box" x="440" y="136" width="118" height="64" rx="8" />
+    <text class="name" x="499" y="159" text-anchor="middle">비속어 제거</text>
+    <text class="sub" x="499" y="178" text-anchor="middle">확장된 프롬프트</text>
+    <path class="line" d="M558 168 H576" marker-end="url(#arrow)" />
+    <rect class="img" x="578" y="136" width="118" height="64" rx="8" />
+    <text class="name" x="637" y="159" text-anchor="middle">이미지</text>
+    <text class="sub" x="637" y="178" text-anchor="middle">Z-Image-Turbo</text>
+    <text class="sub" x="637" y="194" text-anchor="middle">Anima</text>
+
+    <!-- 행 3: 선물 영상 (y 220) -->
+    <text class="name" x="24" y="248">선물 영상</text>
+    <text class="sub" x="24" y="268">라이브 배경화면</text>
+    <rect class="img" x="164" y="220" width="118" height="64" rx="8" />
+    <text class="name" x="223" y="243" text-anchor="middle">선물 이미지</text>
+    <text class="sub" x="223" y="262" text-anchor="middle">추억 뷰어에서</text>
+    <path class="line" d="M282 252 H300" marker-end="url(#arrow)" />
+    <rect class="box" x="302" y="220" width="118" height="64" rx="8" />
+    <text class="name" x="361" y="243" text-anchor="middle">움직임 묘사</text>
+    <text class="sub" x="361" y="262" text-anchor="middle">LLM</text>
+    <text class="sub" x="361" y="278" text-anchor="middle">이미지를 보고</text>
+    <path class="line" d="M420 252 H438" marker-end="url(#arrow)" />
+    <rect class="video" x="440" y="220" width="118" height="64" rx="8" />
+    <text class="name" x="499" y="243" text-anchor="middle">영상</text>
+    <text class="sub" x="499" y="262" text-anchor="middle">Wan2.2 I2V</text>
+    <text class="sub" x="499" y="278" text-anchor="middle">14B · 4-step</text>
+
+    <!-- 행 4: 영상 편지 ① (y 304) -->
+    <text class="name" x="24" y="332">영상 편지 ①</text>
+    <text class="sub" x="24" y="352">편지 원문을 받음</text>
+    <rect class="box" x="164" y="304" width="118" height="64" rx="8" />
+    <text class="name" x="223" y="327" text-anchor="middle">문장 분리</text>
+    <text class="sub" x="223" y="346" text-anchor="middle">장면 프롬프트</text>
+    <text class="sub" x="223" y="362" text-anchor="middle">편지 전체로 1개</text>
+    <path class="line" d="M282 336 H300" marker-end="url(#arrow)" />
+    <rect class="img" x="302" y="304" width="118" height="64" rx="8" />
+    <text class="name" x="361" y="327" text-anchor="middle">이미지 1장</text>
+    <text class="sub" x="361" y="346" text-anchor="middle">Z-Image-Turbo</text>
+    <text class="sub" x="361" y="362" text-anchor="middle">+ 캐릭터 LoRA</text>
+    <path class="line" d="M420 336 H438" marker-end="url(#arrow)" />
+    <rect class="voice" x="440" y="304" width="118" height="64" rx="8" />
+    <text class="name" x="499" y="327" text-anchor="middle">문장별 음성</text>
+    <text class="sub" x="499" y="346" text-anchor="middle">GPT-SoVITS</text>
+    <path class="line" d="M558 336 H576" marker-end="url(#arrow)" />
+    <rect class="video" x="578" y="304" width="118" height="64" rx="8" />
+    <text class="name" x="637" y="327" text-anchor="middle">영상</text>
+    <text class="sub" x="637" y="346" text-anchor="middle">자막 클립 연결</text>
+    <text class="sub" x="637" y="362" text-anchor="middle">또는 Wan2.2</text>
+
+    <!-- 행 5: 영상 편지 ② (y 388) -->
+    <text class="name" x="24" y="416">영상 편지 ②</text>
+    <text class="sub" x="24" y="436">LLM이 편지 작성</text>
+    <rect class="box" x="164" y="388" width="118" height="64" rx="8" />
+    <text class="name" x="223" y="411" text-anchor="middle">편지 작성</text>
+    <text class="sub" x="223" y="430" text-anchor="middle">LLM · 최근 대화</text>
+    <text class="sub" x="223" y="446" text-anchor="middle">8초 안팎으로</text>
+    <path class="line" d="M282 420 H300" marker-end="url(#arrow)" />
+    <rect class="voice" x="302" y="388" width="118" height="64" rx="8" />
+    <text class="name" x="361" y="411" text-anchor="middle">음성</text>
+    <text class="sub" x="361" y="430" text-anchor="middle">VoxCPM2</text>
+    <text class="sub" x="361" y="446" text-anchor="middle">voice cloning</text>
+    <path class="line" d="M420 420 H438" marker-end="url(#arrow)" />
+    <rect class="img" x="440" y="388" width="118" height="64" rx="8" />
+    <text class="name" x="499" y="411" text-anchor="middle">이미지</text>
+    <text class="sub" x="499" y="430" text-anchor="middle">Gemini 3.1</text>
+    <text class="sub" x="499" y="446" text-anchor="middle">Flash Image</text>
+    <path class="line" d="M558 420 H576" marker-end="url(#arrow)" />
+    <rect class="video" x="578" y="388" width="118" height="64" rx="8" />
+    <text class="name" x="637" y="411" text-anchor="middle">말하는 영상</text>
+    <text class="sub" x="637" y="430" text-anchor="middle">LTX-2.3</text>
+    <text class="sub" x="637" y="446" text-anchor="middle">이미지 + 음성</text>
+</svg>
