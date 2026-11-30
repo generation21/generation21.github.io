@@ -4,7 +4,7 @@ summary: "물리 머지 퍼즐 게임을 저장소부터 만들면서, 이슈마
 period: "2026.06 – 2026.11"
 company: "dobby canvas"
 role: "주 개발 · 클라이언트, 서버, 보안 규칙"
-order: 4
+order: 5
 replaces: "「신이 쌓는 세계」 Flutter·Firebase 퍼즐 게임"
 highlights:
     - "이슈별 worktree에서 AI 코딩 에이전트를 병렬로 돌리고, 아무것도 검사하지 못하고 통과하던 검증 게이트 3곳을 찾아 수정"

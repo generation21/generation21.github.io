@@ -4,7 +4,7 @@ summary: "기획·아트팀이 이미지와 영상을 직접 생성할 수 있�
 period: "2026.01 – 2026.11"
 company: "dobby canvas"
 role: "단독 개발 · 설계, 구현, 배포, 운영 문서"
-order: 3
+order: 4
 replaces: "사내 생성형 AI 플랫폼"
 highlights:
     - "Azure Functions·Cosmos DB·Blob을 Bicep으로 정의한 백엔드와 React 19 웹 UI"
