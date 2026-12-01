@@ -20,7 +20,7 @@
         "time": "2026.10 - 2026.11",
         "task": "Unity 빌드·릴리스 노트·크래시/502 수정",
         "image": "image/project/game/mobile-release.svg",
-        "teckStack": ["unity", "crashlytics", "uvicorn", "AWS ALB"],
+        "teckStack": ["unity", "crashlytics"],
         "from": "dobby canvas",
         "category": "Game"
     },
@@ -85,8 +85,7 @@
             "comfyUI",
             "LoRA",
             "Qwen Image Edit",
-            "Z-Image-Turbo",
-            "OpenAI moderation"
+            "Z-Image-Turbo"
         ],
         "from": "dobby canvas",
         "category": "AI-Serving"
