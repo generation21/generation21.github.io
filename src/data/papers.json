@@ -74,7 +74,7 @@
     {
         "title": "Epic Kitchen Challenge",
         "time": "2020.5",
-        "task": "Seen 14th, Unseen 17th",
+        "task": "Action Recognition 14th (Seen) · 17th (Unseen), Object Detection 1st",
         "image": "image/papers/challenges/EpicKitchens.png",
         "teckStack": ["action recognition", "object detection"],
         "link": "https://epic-kitchens.github.io/2020-55.html",
