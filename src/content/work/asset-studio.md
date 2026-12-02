@@ -2,8 +2,8 @@
 title: "기획·아트팀용 사내 생성형 AI 플랫폼"
 summary: "기획·아트팀이 이미지와 영상을 직접 생성할 수 있도록 웹 UI·API·GPU 워커를 혼자 설계하고 만든 사내 플랫폼입니다."
 period: "2026.01 – 2026.11"
-company: "dobby canvas"
-role: "단독 개발 · 설계, 구현, 배포, 운영 문서"
+company: "도비캔버스"
+role: "단독 설계·구현·운영"
 order: 4
 replaces: "사내 생성형 AI 플랫폼"
 highlights:

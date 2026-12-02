@@ -17,7 +17,7 @@ const { work, detailPages, archive, paperGroups, experience } =
                 work.map((w) => (
                     <a class="card" href={`/work/${w.id}/`}>
                         <p class="meta">
-                            {w.data.company} · {w.data.period}
+                            {w.data.company} · {w.data.period} · {w.data.role}
                         </p>
                         <h3>{w.data.title}</h3>
                         <p>{w.data.summary}</p>
@@ -44,7 +44,7 @@ const { work, detailPages, archive, paperGroups, experience } =
                             {e.title}
                             <span class="role">{e.role}</span>
                         </h3>
-                        <p>{e.description}</p>
+                        {e.description && <p>{e.description}</p>}
                     </li>
                 ))
             }

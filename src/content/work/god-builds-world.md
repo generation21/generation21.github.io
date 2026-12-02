@@ -2,8 +2,8 @@
 title: "「신이 쌓는 세계」: AI 코딩 에이전트로 병렬 개발한 Flutter·Firebase 게임"
 summary: "물리 머지 퍼즐 게임을 저장소부터 만들면서, 이슈마다 worktree를 나눠 AI 코딩 에이전트를 병렬로 돌리고, 에이전트가 만든 재화·광고 보상 코드를 직접 감사해 결함을 이슈로 정의하고 수정 PR을 검토·통합한 작업입니다. (2026년 11월 기준 미출시)"
 period: "2026.06 – 2026.11"
-company: "dobby canvas"
-role: "주 개발 · 클라이언트, 서버, 보안 규칙"
+company: "도비캔버스"
+role: "주 개발 · 저장소 생성, 클라이언트·서버 대부분 구현"
 order: 5
 replaces: "「신이 쌓는 세계」 Flutter·Firebase 퍼즐 게임"
 highlights:

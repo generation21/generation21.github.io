@@ -2,8 +2,8 @@
 title: "게임 선물하기: 캐릭터 이미지·음성·영상 생성"
 summary: "플레이어가 캐릭터에게 선물을 보내면 그 캐릭터의 이미지·목소리·영상을 만들어 돌려주는 생성 job 5개를 팀 GPU 배치 워커에 만든 작업입니다."
 period: "2025.08 – 2026.11"
-company: "dobby canvas"
-role: "AI Engineer · 팀 GPU 워커 안의 선물 생성 job 담당"
+company: "도비캔버스"
+role: "팀 프로젝트 참여 · 팀 GPU 워커 안의 선물 생성 job 담당"
 order: 2
 replaces: "게임 선물 이미지 생성 워커"
 highlights:
