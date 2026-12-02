@@ -125,5 +125,5 @@
     <circle class="dot" cx="400" cy="778" r="3" />
     <text class="body" x="410" y="783">스킨 에셋 출력 규격 위반</text>
     <text class="label-accent" x="28" y="814">게이트도 검증했다: 검사 대상을 일부러 지웠을 때 게이트가 실패하는지 확인</text>
-    <text class="label-accent" x="28" y="834">→ 아무것도 검사하지 못한 채 통과하던 서버 게이트 3곳을 찾아 고침</text>
+    <text class="label-accent" x="28" y="834">→ 아무것도 검사하지 못한 채 통과하던 서버 게이트 3곳을 고친 PR에서 확인</text>
 </svg>

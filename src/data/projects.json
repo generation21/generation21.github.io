@@ -20,7 +20,7 @@
         "time": "2026.10 - 2026.11",
         "task": "Unity 빌드·릴리스 노트·크래시/502 수정",
         "image": "image/project/game/mobile-release.svg",
-        "teckStack": ["unity", "crashlytics", "uvicorn", "AWS ALB"],
+        "teckStack": ["unity", "crashlytics"],
         "summary": "2026.10~11 두 게임의 업데이트 빌드·릴리스를 담당했습니다. 빌드와 다국어 릴리스 노트를 작성하고, Crashlytics 크래시와 서버 간헐 502를 고쳤습니다.",
         "from": "도비캔버스",
         "category": "Game"
@@ -89,8 +89,7 @@
             "comfyUI",
             "LoRA",
             "Qwen Image Edit",
-            "Z-Image-Turbo",
-            "OpenAI moderation"
+            "Z-Image-Turbo"
         ],
         "from": "도비캔버스",
         "category": "AI-Serving"
