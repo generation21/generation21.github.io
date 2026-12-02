@@ -2,8 +2,8 @@
 title: "LLM 캐릭터 대화 서비스: 상황에 맞는 컨텍스트와 사라지지 않는 응답"
 summary: "캐릭터·호감도·스토리 진행에 따라 프롬프트에 넣을 설정을 고르고, LLM API가 실패하거나 연결이 끊겨도 대화가 사라지지 않도록 대화 서버 기능을 만든 작업입니다."
 period: "2025.10 – 2026.11"
-company: "dobby canvas"
-role: "AI Engineer · 팀 개발 중 대화 기능 담당"
+company: "도비캔버스"
+role: "팀 프로젝트 참여 · 대화 기능을 서버·클라이언트·생성 워커에 걸쳐 구현"
 order: 1
 replaces: "LLM 캐릭터 대화 서비스"
 highlights:
@@ -22,7 +22,7 @@ stack:
 
 ## 배경
 
-「멸망한 세계의 신이 되었다」와 「비정규직 황후」는 플레이어가 LLM 캐릭터와 대화하며 스토리를 진행하는 모바일 게임입니다. 「멸망한 세계의 신이 되었다」는 팀이 2025년에 [Google Play](https://play.google.com/store/apps/details?id=com.dobbycanvas.verdandi)와 [App Store](https://apps.apple.com/kr/app/id6741012872)에 출시했습니다. 「비정규직 황후」도 [Google Play](https://play.google.com/store/apps/details?id=com.dobbycanvas.empress)와 [App Store](https://apps.apple.com/kr/app/the-irregular-empress/id6760219847)에서 받을 수 있습니다.
+「멸망한 세계의 신이 되었다」와 「비정규직 황후」는 플레이어가 LLM 캐릭터와 대화하며 스토리를 진행하는 모바일 게임입니다. 「멸망한 세계의 신이 되었다」는 팀이 2025년 7월에 [Google Play](https://play.google.com/store/apps/details?id=com.dobbycanvas.verdandi)와 [App Store](https://apps.apple.com/kr/app/id6741012872)에 출시했습니다. 「비정규직 황후」는 팀이 2026년 5월에 [Google Play](https://play.google.com/store/apps/details?id=com.dobbycanvas.empress)와 [App Store](https://apps.apple.com/kr/app/the-irregular-empress/id6760219847)에 출시했습니다.
 
 이런 게임에서는 세 가지가 계속 문제가 됩니다.
 

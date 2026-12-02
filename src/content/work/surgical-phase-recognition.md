@@ -2,7 +2,7 @@
 title: "로봇 수술 영상의 수술 단계 인식"
 summary: "로봇 위암 절제술 영상의 매 순간이 어느 수술 단계인지 맞히는 모델을, 데이터 정제부터 학습·추론 이미지 전달까지 맡아 만든 연구 과제입니다."
 period: "2019.10 – 2022.05"
-company: "hutom"
+company: "휴톰"
 role: "Deep learning Researcher · 데이터 정제, 모델 학습, 추론 전달"
 order: 10
 featured: false

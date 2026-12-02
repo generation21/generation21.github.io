@@ -12,7 +12,7 @@
             "AdMob SSV",
             "claude code"
         ],
-        "from": "dobby canvas",
+        "from": "도비캔버스",
         "category": "Game"
     },
     {
@@ -21,7 +21,8 @@
         "task": "Unity 빌드·릴리스 노트·크래시/502 수정",
         "image": "image/project/game/mobile-release.svg",
         "teckStack": ["unity", "crashlytics", "uvicorn", "AWS ALB"],
-        "from": "dobby canvas",
+        "summary": "2026.10~11 두 게임의 업데이트 빌드·릴리스를 담당했습니다. 빌드와 다국어 릴리스 노트를 작성하고, Crashlytics 크래시와 서버 간헐 502를 고쳤습니다.",
+        "from": "도비캔버스",
         "category": "Game"
     },
     {
@@ -30,7 +31,7 @@
         "task": "대화 모델 6종 비교 & 대화 평가 파이프라인",
         "image": "image/project/llm-service/llm-evaluation.svg",
         "teckStack": ["LLM evaluation", "claude", "gemini", "openai"],
-        "from": "dobby canvas",
+        "from": "도비캔버스",
         "category": "LLM-Service"
     },
     {
@@ -39,7 +40,8 @@
         "task": "BiRefNet fine-tuning & matting",
         "image": "image/project/ai-research/background-removal.svg",
         "teckStack": ["pytorch", "BiRefNet", "ToonOut", "chroma key"],
-        "from": "dobby canvas",
+        "summary": "기획·아트팀용 사내 도구로, 혼자 설계·구현·운영했습니다. 배경 제거 모델 여러 개와 크로마키를 같은 입력으로 비교하고, 애니 스타일 BiRefNet(ToonOut)을 두 게임의 캐릭터 스탠딩 이미지로 fine-tuning했습니다.",
+        "from": "도비캔버스",
         "category": "AI-Research"
     },
     {
@@ -48,7 +50,8 @@
         "task": "LLM 대화 기능 이식 & 로어북 데이터 생성",
         "image": "image/project/game/empress.svg",
         "teckStack": ["unity", "gemini", "google sheets", "postgreSQL"],
-        "from": "dobby canvas",
+        "summary": "팀이 2026.05에 Google Play·App Store에 출시한 두 번째 LLM 캐릭터 대화 게임입니다. 팀 개발에 참여해, 동료가 옮겨 온 조건 엔진에 언어별 트리거와 호감도·호칭 조건을 더하고, 스토리 대본에서 Gemini로 로어북 초안을 뽑아 Google Sheets 검수·번역을 거쳐 서버 데이터로 바꾸는 스크립트를 만들었습니다(챕터 1~21).",
+        "from": "도비캔버스",
         "category": "Game"
     },
     {
@@ -64,7 +67,7 @@
             "bicep",
             "comfyUI"
         ],
-        "from": "dobby canvas",
+        "from": "도비캔버스",
         "category": "AI-Serving"
     },
     {
@@ -73,7 +76,8 @@
         "task": "Character Text to Speech",
         "image": "image/project/ai-research/character-tts.svg",
         "teckStack": ["GPT-SoVITS", "Qwen3-TTS", "pytorch"],
-        "from": "dobby canvas",
+        "summary": "모델 학습과 음성 생성을 맡았습니다. 검수한 한국어·일본어 데이터로 캐릭터 GPT-SoVITS를 재학습하고 Qwen3-TTS fine-tuning과 비교했으며, 챕터별 한·일·영·중 음성을 생성했습니다. 음성 리뷰 사이트는 동료와 함께 만들었습니다.",
+        "from": "도비캔버스",
         "category": "AI-Research"
     },
     {
@@ -88,7 +92,7 @@
             "Z-Image-Turbo",
             "OpenAI moderation"
         ],
-        "from": "dobby canvas",
+        "from": "도비캔버스",
         "category": "AI-Serving"
     },
     {
@@ -97,7 +101,8 @@
         "task": "Wan2.1·SDXL-LCM 학습 & Runpod 워커",
         "image": "image/project/ai-serving/model-training-serving.svg",
         "teckStack": ["Wan2.1", "SDXL-LCM", "docker", "runpod", "S3"],
-        "from": "dobby canvas",
+        "summary": "팀 GPU 워커 저장소에서 모델 학습·출시와 워커 이전을 맡았습니다. 학습 데이터 전처리부터 Wan2.1·SDXL-LCM 학습, 모션 생성 기능 연결, 애니메이션 스타일 이미지 생성 모델 출시까지 했고, GPU 워커를 Docker 이미지 기반으로 Runpod RTX 4090에 옮겼습니다.",
+        "from": "도비캔버스",
         "category": "AI-Serving"
     },
     {
@@ -113,7 +118,7 @@
             "openai",
             "anthropic"
         ],
-        "from": "dobby canvas",
+        "from": "도비캔버스",
         "category": "LLM-Service"
     },
     {
@@ -122,7 +127,8 @@
         "task": "LLM 캐릭터 대화형 모바일 게임",
         "image": "image/project/game/verdandi.svg",
         "teckStack": ["unity", "C#", "postgreSQL"],
-        "from": "dobby canvas",
+        "summary": "팀이 2025.07에 Google Play·App Store에 출시한 LLM 캐릭터 대화 게임입니다. 프로젝트 시작부터 Unity 클라이언트를 개발했고, 서버 DB·API 개발에 참여했습니다.",
+        "from": "도비캔버스",
         "category": "Game"
     },
     {
@@ -131,7 +137,7 @@
         "task": "GitLab 댓글 & pre-commit 코드 리뷰",
         "image": "image/project/ai-serving/code-review-bot.svg",
         "teckStack": ["claude", "gitlab", "pre-commit"],
-        "from": "ensapia",
+        "from": "엔세이피아",
         "category": "AI-Serving"
     },
     {
@@ -147,7 +153,7 @@
             "vector DB",
             "segmentation"
         ],
-        "from": "ensapia",
+        "from": "엔세이피아",
         "category": "AI-Serving"
     },
     {
@@ -162,7 +168,7 @@
             "karpenter",
             "AWS EKS"
         ],
-        "from": "ensapia",
+        "from": "엔세이피아",
         "category": "AI-Serving"
     },
     {
@@ -172,7 +178,7 @@
         "image": "image/project/side-project/portfolio.png",
         "teckStack": ["react", "html", "css"],
         "link": "https://generation21.github.io/",
-        "from": "side-project",
+        "from": "개인 프로젝트",
         "category": "Web-Application"
     },
     {
@@ -188,7 +194,7 @@
             "opensearch",
             "ChatGPT"
         ],
-        "from": "ensapia",
+        "from": "엔세이피아",
         "category": "AI-Serving"
     },
     {
@@ -197,7 +203,7 @@
         "task": "sd-webui parameter 조절 기능 구현",
         "image": "image/project/ai-serving/sd-webui.png",
         "teckStack": ["react", "html", "css", "diffusers", "cockroachDB"],
-        "from": "ensapia",
+        "from": "엔세이피아",
         "category": "AI-Serving"
     },
     {
@@ -206,7 +212,7 @@
         "task": "Text to Image Generation",
         "image": "image/project/ai-research/chatgpt_diffusers.png",
         "teckStack": ["diffusers", "stable diffusion", "ChatGPT"],
-        "from": "ensapia",
+        "from": "엔세이피아",
         "category": "AI-Research"
     },
     {
@@ -216,7 +222,7 @@
         "image": "image/project/side-project/pig.png",
         "teckStack": ["chatGPT", "react", "html", "css", "FastAPI"],
         "link": "https://diet-fact-violence.pages.dev/",
-        "from": "side-project",
+        "from": "개인 프로젝트",
         "category": "Web-Application"
     },
     {
@@ -230,7 +236,7 @@
             "semantic segmentation",
             "image inpainting"
         ],
-        "from": "ensapia",
+        "from": "엔세이피아",
         "category": "AI-Serving"
     },
     {
@@ -239,7 +245,7 @@
         "task": "Automatic Coloring",
         "image": "image/project/ai-serving/User-Guided Image Colorization.png",
         "teckStack": ["Computer vision", "python"],
-        "from": "ensapia",
+        "from": "엔세이피아",
         "category": "AI-Serving"
     },
     {
@@ -249,7 +255,7 @@
         "image": "image/project/ai-research/instrument.png",
         "teckStack": ["pytorch", "pose estimation"],
         "summary": "EndoVis'15 데이터로 수술 도구 keypoint 추정 논문 모델을 구현했습니다. 논문 설정으로는 재현되지 않아 loss 가중치·옵티마이저·augmentation을 바꿔 가며 맞췄고, rotation augmentation이 없으면 학습되지 않는다는 것을 확인했습니다.",
-        "from": "hutom",
+        "from": "휴톰",
         "category": "AI-Research"
     },
     {
@@ -259,7 +265,7 @@
         "image": "image/project/ai-research/surgical_workflow_recognition.png",
         "teckStack": ["MMAction2", "pytorch", "python"],
         "summary": "로봇 위암 절제술 영상 100개를 27개 단계로 나눈 데이터로 영상 인식 모델을 학습해, 3-fold 교차검증 평균 Accuracy 77.34(앙상블)를 얻고 추론 기능을 Docker 이미지로 ML Ops 팀에 넘겼습니다.",
-        "from": "hutom",
+        "from": "휴톰",
         "category": "AI-Research"
     },
     {
@@ -269,7 +275,7 @@
         "image": "image/project/ai-research/SBAProject.jpeg",
         "teckStack": ["pytorch", "socket", "pyQt5"],
         "summary": "국가정책연구 과제. 로봇 위암 절제술 중 위 주변 혈관을 자르는 단계를 SlowFast로 인식하고(6개 class, 검증 Accuracy 90.56), 현재 단계를 socket으로 수술 내비게이션 프로그램에 실시간 전달했습니다. 모델의 class와 내비게이션 화면의 수술적 의미가 맞지 않아, 수술실 간호사와 class를 다시 정의했습니다.",
-        "from": "hutom",
+        "from": "휴톰",
         "category": "AI-Research"
     },
     {
@@ -279,7 +285,7 @@
         "image": "image/project/ai-research/Pose_estimation.png",
         "teckStack": ["OpenPose", "pose estimation", "LSTM", "python"],
         "summary": "노인 복지 회관 등에서 11개 동작 데이터를 직접 모아, OpenPose skeleton과 LSTM으로 동작을 인식하고 출력 확률에 임계값을 두어 이상 상태를 가려냈습니다. class별 70% 이상, 평균 86%.",
-        "from": "inha",
+        "from": "인하대학교",
         "category": "AI-Research"
     },
     {
@@ -289,7 +295,7 @@
         "image": "image/project/ai-research/makeup.png",
         "teckStack": ["Matlab", "linear regression", "CIELAB"],
         "summary": "화장품 12종·조도 3단계·실험자 20명의 입술 색을 CIELAB로 측정하고, 실제 화장과 같은 결과를 내는 화장 앱의 색 파라미터를 다중 선형 회귀로 추정했습니다. 화장품 9종으로 학습하고 3종으로 시험한 220건에서 평균 색차 7.52.",
-        "from": "inha",
+        "from": "인하대학교",
         "category": "AI-Research"
     },
     {
@@ -299,7 +305,7 @@
         "image": "image/project/ai-research/igps.png",
         "teckStack": ["tensorflow", "python", "MFCC Algorithm"],
         "summary": "미니 선풍기의 정상·앞 나사·팬·모터 이상 네 가지 소리를 녹음해, MFCC 특징과 DNN으로 기계 결함을 분류했습니다. class당 100초씩 따로 녹음한 검증 셋에서 각 99% 이상.",
-        "from": "inha",
+        "from": "인하대학교",
         "category": "AI-Research"
     },
     {
@@ -310,7 +316,7 @@
         "teckStack": ["OpenPose", "LSTM", "socket"],
         "link": "https://github.com/generation21/HandVis",
         "summary": "학부 캡스톤. 손동작 8종을 OpenPose 손 keypoint 21개와 LSTM으로 인식하고, 결과를 socket으로 서버에 실시간 보내 IoT 장치를 제어했습니다. 시험 영상에서 약 85%, 학기 캡스톤 우수 팀.",
-        "from": "inha",
+        "from": "인하대학교",
         "category": "AI-Serving"
     }
 ]
