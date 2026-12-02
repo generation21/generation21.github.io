@@ -56,7 +56,7 @@
         "task": "3rd, 1st",
         "image": "image/papers/challenges/heiChole.png",
         "teckStack": ["phase recognition", "semantic segmentation"],
-        "link": "https://arxiv.org/abs/2110.11626",
+        "link": "https://www.synapse.org/#!Synapse:syn25101790",
         "from": "MICCAI2021",
         "category": "AI-Challenge"
     },
@@ -74,7 +74,7 @@
     {
         "title": "Epic Kitchen Challenge",
         "time": "2020.5",
-        "task": "14th, 1st",
+        "task": "Action Recognition 14th (Seen) · 17th (Unseen), Object Detection 1st",
         "image": "image/papers/challenges/EpicKitchens.png",
         "teckStack": ["action recognition", "object detection"],
         "link": "https://epic-kitchens.github.io/2020-55.html",
