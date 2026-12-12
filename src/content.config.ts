@@ -10,6 +10,8 @@ const work = defineCollection({
         period: z.string(),
         company: z.string(),
         role: z.string(),
+        // 팀 규모. 있으면 인쇄 페이지 사례 머리에 기간·팀 규모·역할 줄로 나온다
+        team: z.string().optional(),
         highlights: z.array(z.string()).length(3),
         stack: z.array(z.string()),
         order: z.number(),
