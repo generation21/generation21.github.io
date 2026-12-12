@@ -1,7 +1,7 @@
 ---
 // 제출용 PDF 원본. URL 을 받지 않는 지원서에 파일로 내려고 모든 섹션과 대표 사례 전문을 한 페이지에 모은다.
 // `npm run pdf` 가 이 페이지를 Chrome 으로 A4 PDF 로 저장한다.
-import { render } from "astro:content";
+import { getCollection, render } from "astro:content";
 import "../styles/global.css";
 import Intro from "../components/Intro.astro";
 import { contacts } from "../data/contacts";
@@ -9,8 +9,20 @@ import { getSections } from "../data/sections";
 
 const { work, detailPages, archive, paperGroups, experience } =
     await getSections();
+// 지원처별 PDF: PRINT_CASES=slug,slug 로 넣을 사례와 순서를 고르고(대표 사례가 아닌 상세 페이지도 가능),
+// PRINT_HIDE=projects,papers 로 섹션을 뺀다. 본문 안 <div class="replay"> 같은 블록은 PRINT_HIDE=replay 로 뺀다. 둘 다 없으면 공개 PDF 그대로다.
+const pick = process.env.PRINT_CASES?.split(",").map((s) => s.trim());
+const hide = new Set(process.env.PRINT_HIDE?.split(",").map((s) => s.trim()));
+const allWork = await getCollection("work");
+const selected = pick
+    ? pick.map((slug) => {
+          const w = allWork.find((x) => x.id === slug);
+          if (!w) throw new Error(`PRINT_CASES: 없는 사례 ${slug}`);
+          return w;
+      })
+    : work;
 const cases = await Promise.all(
-    work.map(async (w) => ({ ...w, Content: (await render(w)).Content })),
+    selected.map(async (w) => ({ ...w, Content: (await render(w)).Content })),
 );
 // PDF 안에서 눌렀을 때 공개 사이트로 가도록 사이트 안 주소는 절대 주소로 바꾼다
 const abs = (path: string) => new URL(path, Astro.site).href;
@@ -25,7 +37,7 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
         <meta name="robots" content="noindex" />
         <title>홍승범 포트폴리오</title>
     </head>
-    <body>
+    <body class={[...hide].map((h) => `hide-${h}`).join(" ")}>
         <header class="print-header">
             <strong>홍승범</strong>
             <span>
@@ -80,9 +92,16 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
                     <p class="section-title">대표 사례</p>
                     <div class="case-header">
                         <h1>{data.title}</h1>
-                        <p class="muted">
-                            {data.company} · {data.period} · {data.role}
-                        </p>
+                        {data.team ? (
+                            <p class="muted">
+                                {data.company} | 기간 {data.period} | 팀 규모{" "}
+                                {data.team} | 역할 {data.role}
+                            </p>
+                        ) : (
+                            <p class="muted">
+                                {data.company} · {data.period} · {data.role}
+                            </p>
+                        )}
                         <p class="summary">{data.summary}</p>
                         <div class="case-highlights">
                             <ul>
@@ -105,6 +124,7 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
             ))
         }
 
+        {!hide.has("projects") && (
         <section class="case">
             <h2 class="section-title">그 밖의 프로젝트</h2>
             {
@@ -148,7 +168,9 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
                 ))
             }
         </section>
+        )}
 
+        {!hide.has("papers") && (
         <section>
             <h2 class="section-title">논문 · 챌린지</h2>
             {
@@ -177,6 +199,7 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
                 ))
             }
         </section>
+        )}
     </body>
 </html>
 
@@ -237,8 +260,8 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
     }
 
     .hero h1 {
-        margin-bottom: 12px;
-        font-size: 18pt;
+        margin-bottom: 10px;
+        font-size: 16pt;
     }
 
     .hero .lead {
@@ -263,8 +286,17 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
         margin-bottom: 14px;
     }
 
+    /* grid 는 쪽 사이로 나뉘지 않아 경력 전체가 다음 쪽으로 밀리므로 블록으로 쌓는다 */
     .timeline {
-        gap: 12px;
+        display: block;
+    }
+
+    .timeline li + li {
+        margin-top: 8px;
+    }
+
+    .timeline p {
+        margin-top: 2px;
     }
 
     .toc {
@@ -371,5 +403,9 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
 
     a:hover {
         text-decoration: none;
+    }
+
+    .hide-replay .replay {
+        display: none;
     }
 </style>

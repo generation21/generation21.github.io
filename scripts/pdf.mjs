@@ -1,6 +1,7 @@
 // 빌드한 /print/ 페이지를 로컬 Chrome 으로 A4 PDF 한 개로 저장한다.
 // 쓰는 법: npm run pdf  (Chrome 이 기본 위치에 없으면 CHROME_PATH 로 지정)
 // 결과는 public/ 에 두어 사이트의 다운로드 링크(/portfolio.pdf)로 함께 배포된다.
+// 지원처별 PDF: PDF_OUT=<경로> 로 저장 위치를 바꾸고 PRINT_CASES·PRINT_HIDE 로 내용을 고른다 (print.astro 참고).
 import { execFile, execFileSync } from "node:child_process";
 import { promisify } from "node:util";
 import { createServer } from "node:http";
@@ -10,7 +11,7 @@ import { extname, join, resolve } from "node:path";
 const chrome =
     process.env.CHROME_PATH ??
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const out = resolve("public/portfolio.pdf");
+const out = resolve(process.env.PDF_OUT ?? "public/portfolio.pdf");
 const types = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css",
