@@ -13,7 +13,7 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # dist/ 에 정적 파일 생성
 npm run preview  # 빌드 결과 미리보기
-npm run pdf      # 빌드 후 /print/ 를 로컬 Chrome 으로 public/portfolio.pdf 에 저장 (홈의 PDF 다운로드 링크)
+npm run pdf      # 빌드 후 로컬 Chrome 으로 public/portfolio.pdf(전체본)·portfolio-summary.pdf(요약본)를 저장 (홈의 PDF 링크 둘)
 ```
 
 Node 22.23.4 이상 (`.nvmrc`, Astro 7 요구). CI 는 `withastro/action` 기본값인 Node 24 로 빌드한다. 테스트·린트는 없다. 포맷은 Prettier `tabWidth: 4` (`.prettierrc.json`).
@@ -31,7 +31,7 @@ Node 22.23.4 이상 (`.nvmrc`, Astro 7 요구). CI 는 `withastro/action` 기본
 PR 전에 `npm run build` 를 통과시킨다. 모든 변경에 해당하는 유일한 검사다.
 
 - `src/content/work/*.md` 의 frontmatter 는 빌드 때 `src/content.config.ts` 의 zod 스키마로 검증된다. `highlights` 는 **정확히 3개**여야 하고 필드가 하나라도 빠지면 빌드가 실패한다.
-- 홈에서 내려받는 `public/portfolio.pdf` 는 커밋된 파일이라 빌드가 다시 만들지 않는다. 보이는 내용(`src/content`·`src/data`·소개)을 고쳤으면 `npm run pdf` 로 다시 만들어 같은 PR 에 담는다.
+- 홈에서 내려받는 `public/portfolio.pdf`·`public/portfolio-summary.pdf` 는 커밋된 파일이라 빌드가 다시 만들지 않는다. 보이는 내용(`src/content`·`src/data`·소개)을 고쳤으면 `npm run pdf` 로 둘 다 다시 만들어 같은 PR 에 담는다.
 - JSON 데이터(`src/data/*.json`)에는 스키마가 없다. 필드명이 틀려도 빌드는 통과하고 화면에서만 빠지므로, 데이터를 고쳤으면 `npm run dev` 로 해당 섹션을 눈으로 확인한다.
 
 ## 레이블
@@ -41,7 +41,7 @@ PR 전에 `npm run build` 를 통과시킨다. 모든 변경에 해당하는 유
 
 ## 구조
 
-페이지는 셋이다 — 한 페이지에 모든 섹션을 그리는 `src/pages/index.astro`, 대표 사례 상세 `src/pages/work/[slug].astro`, 그리고 URL 을 받지 않는 지원서에 낼 PDF 원본 `src/pages/print.astro`(소개·경력·대표 사례 전문·프로젝트·논문을 A4 한 문서로, 화면 내비에 없음). 홈과 인쇄 페이지는 소개 `src/components/Intro.astro` 와 섹션 목록 `src/data/sections.ts` 를 함께 쓴다. 공통 껍데기와 상단 내비(`/#work`·`/#experience`·`/#projects`·`/#papers`)는 `src/layouts/Base.astro`.
+페이지는 넷이다 — 한 페이지에 모든 섹션을 그리는 `src/pages/index.astro`, 대표 사례 상세 `src/pages/work/[slug].astro`, 그리고 화면 내비에 없는 PDF 원본 둘 — 전체본 `src/pages/print.astro`(소개·경력·사례 전문·프로젝트·논문)와 요약본 `src/pages/print-summary.astro`(소개·경력·대표 사례 핵심·논문). PDF 원본 둘은 `src/layouts/Print.astro` 와 `src/styles/print.css` 를 함께 쓴다. 홈과 인쇄 페이지는 소개 `src/components/Intro.astro` 와 섹션 목록 `src/data/sections.ts` 를 함께 쓴다. 공통 껍데기와 상단 내비(`/#work`·`/#experience`·`/#projects`·`/#papers`)는 `src/layouts/Base.astro`.
 
 내용은 두 갈래로 들어온다.
 
@@ -54,7 +54,7 @@ PR 전에 `npm run build` 를 통과시킨다. 모든 변경에 해당하는 유
 - 사례의 `replaces` 는 `projects.json` 항목의 `title` 과 **글자 그대로** 같아야 한다. 같은 항목은 아래 프로젝트 아카이브에서 빠진다 (사례로 승격된 프로젝트가 두 번 나오지 않게). 프로젝트 제목을 바꾸면 이 값도 같이 바꾼다.
 - `projects.json` 의 `category` 는 `src/data/sections.ts` 의 `categories` 키(`Personal`·`LLM-Service`·`AI-Serving`·`Game`·`AI-Research`·`Web-Application`) 중 하나여야 하고, `papers.json` 은 `Paper`·`AI-Challenge` 중 하나다. 목록에 없는 키는 조용히 화면에서 사라진다. 새 분류는 `sections.ts` 에 먼저 추가한다.
 - 홈의 「그 밖의 프로젝트」는 `projects.json` 에서 한 줄 설명 `brief` 가 있는 항목만 펼쳐 보이고 나머지는 `<details>` 로 접는다. 여러 문장짜리 `summary` 는 접힌 목록과 PDF 가 쓴다.
-- 기술 목록 필드명은 `teckStack` (오타지만 `index.astro`·`print.astro` 가 이 이름으로 읽는다). 고치려면 데이터와 페이지를 함께 바꾼다.
+- 기술 목록 필드명은 `teckStack` (오타지만 `ProjectRow.astro`·`print.astro` 가 이 이름으로 읽는다). 고치려면 데이터와 페이지를 함께 바꾼다.
 - 데이터의 `image` 필드와 `public/image/` 의 그림은 지금 `index.astro` 가 그리지 않는다.
 - 예전 CRA 시절 경로(`/home`·`/about`·`/projects`·`/papers`)는 `astro.config.mjs` 의 `redirects` 가 홈의 각 섹션으로 보낸다. GitHub Pages 에는 서버 리다이렉트가 없어 즉시 이동하는 HTML 로 만들어진다.
 
