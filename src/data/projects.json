@@ -7,6 +7,8 @@
             "claude code",
             "git worktree"
         ],
+        "brief": "기획·실기기 테스트는 직접 하고 구현·리뷰는 Claude Code에 맡겨 게임 세 개와 앱 하나를 만드는 방식",
+        "summary": "기획과 실기기 테스트는 제가 하고, 구현과 코드 리뷰는 Claude Code에 맡겨 게임 세 개와 앱 하나를 만들고 있습니다.",
         "from": "개인 프로젝트",
         "category": "Personal"
     },
@@ -19,6 +21,7 @@
             "firebase",
             "AdMob"
         ],
+        "brief": "꽃과 건물을 셋씩 합치는 오프라인 우선 퍼즐 게임. Google Play에 출시",
         "summary": "꽃과 건물을 셋씩 합치고 꼬마 사신의 길을 막는 오프라인 우선 퍼즐 게임입니다.",
         "from": "개인 프로젝트",
         "category": "Personal",
@@ -78,6 +81,8 @@
             "AdMob SSV",
             "claude code"
         ],
+        "brief": "AI 코딩 에이전트가 구현하고 검증하는 하네스를 구축해 만든 물리 머지 퍼즐 게임 (2026.11 기준 미출시)",
+        "summary": "물리 머지 퍼즐 게임의 저장소를 만들고 클라이언트·서버 대부분을 구현했습니다. AI 코딩 에이전트가 구현하고 검증하도록 검증 스크립트·훅·작업 규칙으로 하네스를 구축했습니다(2026.11 기준 미출시).",
         "from": "도비캔버스",
         "category": "Game"
     },
@@ -114,6 +119,7 @@
             "FastAPI",
             "react"
         ],
+        "brief": "배경 제거 모델을 두 게임의 캐릭터 이미지로 fine-tuning하고, 기획·아트팀용 사내 도구로 혼자 만들어 운영",
         "summary": "기획·아트팀용 사내 도구로, 혼자 설계·구현·운영했습니다. 배경 제거 모델 여러 개와 크로마키를 같은 입력으로 비교하고, 애니 스타일 BiRefNet(ToonOut)을 두 게임의 캐릭터 스탠딩 이미지로 fine-tuning했습니다. 크로마키는 배경 밝기의 편차로 허용치를 자동으로 정하게 해, 무채색 배경 33개 클립에서 평균 IoU가 0.862에서 0.945로 올랐습니다(BEN2 마스크를 정답으로 본 값, 한 클립은 0.895에서 0.781로 하락). 최종 납품은 LTX Alpha 결과를 기본으로 두고 깨지는 프레임과 영역만 다른 결과로 바꿨습니다. 작업 화면은 AI 코딩 에이전트와 함께 Gradio에서 FastAPI·React로 옮겼고, GPU 추론과 CPU 작업을 나눠 내보내기와 합성이 추론을 기다리지 않게 했습니다.",
         "from": "도비캔버스",
         "category": "AI-Research"
@@ -124,6 +130,7 @@
         "task": "Unity 클라이언트 & LLM 대화 기능·로어북 데이터",
         "image": "image/project/game/empress.svg",
         "teckStack": ["unity", "gemini", "google sheets", "postgreSQL"],
+        "brief": "대본에서 Gemini로 뽑은 설정 초안을 검수·번역해 서버 데이터로 바꾸는 파이프라인과 대화 조건 추가 (팀 출시작)",
         "summary": "팀이 2026.05에 Google Play·App Store에 출시한 두 번째 LLM 캐릭터 대화 게임입니다. 팀 개발에 참여해, 동료가 옮겨 온 조건 엔진에 언어별 트리거와 호감도·호칭 조건을 더하고, 스토리 대본에서 Gemini로 로어북 초안을 뽑아 Google Sheets 검수·번역을 거쳐 서버 데이터로 바꾸는 스크립트를 만들었습니다(챕터 1~21). Unity 클라이언트에서는 첫 게임을 새 게임으로 바꾸는 작업을 팀원들과 나눠 맡아, 머지 퍼즐 아이템·보드 구성과 튜토리얼, 대화 화면을 만들고 고쳤습니다.",
         "from": "도비캔버스",
         "category": "Game"
@@ -174,6 +181,7 @@
         "task": "Wan2.1·SDXL-LCM 학습 & Runpod 워커",
         "image": "image/project/ai-serving/model-training-serving.svg",
         "teckStack": ["Wan2.1", "SDXL-LCM", "docker", "runpod", "S3"],
+        "brief": "모션 LoRA와 SDXL-LCM을 학습해 자사 이미지 생성 앱에 넣고, GPU 워커를 Runpod으로 옮겨 운영",
         "summary": "팀 GPU 워커 저장소에서 모델 학습·출시와 워커 운영을 맡았습니다. Wan2.1 대기 모션 LoRA와 SDXL-LCM을 학습해 자사 이미지 생성 앱에 넣었습니다. Docker 이미지를 만들어 GPU 워커를 Runpod RTX 4090으로 옮기고, 서버 설치와 새 버전 반영을 담당했습니다. 오류 뒤 워커가 돌아오지 않는 문제는 여러 차례 고친 끝에, ComfyUI가 종료 신호(SIGTERM)를 받고도 꺼지지 않아 재시작이 막히던 것을 찾아 고쳤습니다.",
         "from": "도비캔버스",
         "category": "AI-Serving"
@@ -250,6 +258,7 @@
             "karpenter",
             "AWS EKS"
         ],
+        "brief": "게임 아이템 색 변환 요청을 큐에 넣고, 요청 수에 따라 AWS EKS에 Docker Job을 띄우는 구조",
         "summary": "게임 아이템 색 변환 요청을 비동기 큐에 넣고, 요청 수에 따라 AWS EKS에 Docker Job을 띄우는 구조입니다. Job 생성 코드와 yaml을 작성하고 Karpenter를 설치·설정했습니다. 구성 중 Spot이 부족해 노드가 뜨지 않아 On-Demand와 다른 인스턴스 유형을 추가했습니다.",
         "from": "엔세이피아",
         "category": "AI-Serving"
@@ -347,6 +356,7 @@
         "task": "Phase Recognition",
         "image": "image/project/ai-research/surgical_workflow_recognition.png",
         "teckStack": ["MMAction2", "pytorch", "python"],
+        "brief": "로봇 위암 절제술 영상 100개로 27개 단계 인식 모델을 학습하고 추론 이미지를 전달. 3-fold 평균 Accuracy 77.34 (앙상블)",
         "summary": "로봇 위암 절제술 영상 100개를 27개 단계로 나눈 데이터로 영상 인식 모델을 학습해, 3-fold 교차검증 평균 Accuracy 77.34(앙상블)를 얻고 추론 기능을 Docker 이미지로 ML Ops 팀에 넘겼습니다.",
         "from": "휴톰",
         "category": "AI-Research"

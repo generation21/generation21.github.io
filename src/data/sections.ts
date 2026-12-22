@@ -26,14 +26,18 @@ export async function getSections(extraCases: string[] = []) {
         { key: "AI-Research", label: "AI 연구" },
         { key: "Web-Application", label: "웹" },
     ];
-    const archive = categories
-        .map((c) => ({
-            ...c,
-            items: projects.filter(
-                (p) => p.category === c.key && !replaced.has(p.title),
-            ),
-        }))
-        .filter((c) => c.items.length > 0);
+    const others = projects.filter((p) => !replaced.has(p.title));
+    const byCategory = (items: typeof projects) =>
+        categories
+            .map((c) => ({
+                ...c,
+                items: items.filter((p) => p.category === c.key),
+            }))
+            .filter((c) => c.items.length > 0);
+    const archive = byCategory(others);
+    // 홈은 brief 가 있는 프로젝트만 펼쳐 보이고 나머지는 접는다
+    const picked = others.filter((p) => p.brief);
+    const folded = byCategory(others.filter((p) => !p.brief));
 
     const paperGroups = [
         { key: "Paper", label: "논문" },
@@ -42,5 +46,13 @@ export async function getSections(extraCases: string[] = []) {
 
     const experience = [...about.office, ...about.school];
 
-    return { work, detailPages, archive, paperGroups, experience };
+    return {
+        work,
+        detailPages,
+        archive,
+        picked,
+        folded,
+        paperGroups,
+        experience,
+    };
 }

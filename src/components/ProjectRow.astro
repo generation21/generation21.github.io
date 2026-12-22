@@ -1,0 +1,31 @@
+---
+import type projects from "../data/projects.json";
+
+interface Props {
+    project: (typeof projects)[number];
+    detailPage?: string;
+}
+
+const { project: p, detailPage } = Astro.props;
+const desc = p.brief ?? p.summary;
+---
+
+<li>
+    <span class="when">{p.time}</span>
+    <span class="what">
+        {
+            detailPage ? (
+                <a href={detailPage}>{p.title} →</a>
+            ) : p.link ? (
+                <a href={p.link} target="_blank" rel="noreferrer">
+                    {p.title}
+                </a>
+            ) : (
+                p.title
+            )
+        }
+        {desc && <span class="desc">{desc}</span>}
+        <span class="sub">{p.task} · {p.from}</span>
+        <span class="sub">{p.teckStack.join(", ")}</span>
+    </span>
+</li>
