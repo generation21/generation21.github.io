@@ -5,6 +5,7 @@ period: "2026.06 – 2026.11"
 company: "도비캔버스"
 role: "주 개발 · 저장소 생성, 클라이언트·서버 대부분 구현"
 order: 5
+featured: false
 replaces: "「신이 쌓는 세계」 Flutter·Firebase 퍼즐 게임"
 highlights:
     - "검증 스크립트·결정 기록·컨벤션·편집 후 훅을 저장소에 넣고, 이슈별 worktree에서 AI 코딩 에이전트를 병렬로 돌리는 하네스 구축"

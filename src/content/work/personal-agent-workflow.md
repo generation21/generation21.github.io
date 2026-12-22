@@ -5,6 +5,7 @@ period: "2026.09 – 현재"
 company: "개인 프로젝트"
 role: "기획·실기기 테스트·작업 규칙 관리"
 order: 6
+featured: false
 replaces: "AI 코딩 에이전트로 게임과 앱 만들기"
 highlights:
     - "「달빛 마을」 Google Play 출시, 두뇌 게임 웹 포털 공개"

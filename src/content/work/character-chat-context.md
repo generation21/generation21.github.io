@@ -5,6 +5,10 @@ period: "2025.10 – 2026.11"
 company: "도비캔버스"
 role: "팀 프로젝트 참여 · 대화 기능을 서버·클라이언트·생성 워커에 걸쳐 구현"
 team: "5명 이하 (개발·기획·아트)"
+cover:
+    src: "/image/work/character-chat-context/chat.webp"
+    alt: "캐릭터 에단과 대화하는 게임 화면"
+    focus: "80%"
 order: 1
 replaces: "LLM 캐릭터 대화 서비스"
 highlights:

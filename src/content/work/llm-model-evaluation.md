@@ -5,6 +5,9 @@ period: "2025.11 – 2026.10"
 company: "도비캔버스"
 role: "평가 질문·기준 작성, 모델 비교, 보고"
 team: "5명 이하 (개발·기획·아트)"
+cover:
+    src: "/image/work/llm-model-evaluation/speaker-mixing.svg"
+    alt: "대화 기록을 대본 텍스트로 넘겼을 때와 턴 구조로 넘겼을 때의 차이"
 order: 3
 replaces: "LLM 캐릭터 대화 모델 평가"
 highlights:
