@@ -1,5 +1,71 @@
 [
     {
+        "title": "AI 코딩 에이전트로 게임과 앱 만들기",
+        "time": "2026.9 - 현재",
+        "task": "개인 프로젝트 개발 방식",
+        "teckStack": [
+            "claude code",
+            "git worktree"
+        ],
+        "from": "개인 프로젝트",
+        "category": "Personal"
+    },
+    {
+        "title": "「달빛 마을」 합성 퍼즐 게임",
+        "time": "2026.9 - 현재",
+        "task": "Google Play 출시",
+        "teckStack": [
+            "flutter",
+            "firebase",
+            "AdMob"
+        ],
+        "summary": "꽃과 건물을 셋씩 합치고 꼬마 사신의 길을 막는 오프라인 우선 퍼즐 게임입니다.",
+        "from": "개인 프로젝트",
+        "category": "Personal",
+        "link": "https://play.google.com/store/apps/details?id=dev.moonlit.moonlit_village"
+    },
+    {
+        "title": "두뇌 게임 웹 포털 (비공식 팬 작품)",
+        "time": "2026.11 - 현재",
+        "task": "웹 공개",
+        "teckStack": [
+            "react",
+            "typescript",
+            "firebase",
+            "fastText"
+        ],
+        "summary": "초대 링크로 모여 두뇌 게임 5종을 하는 실시간 웹 게임입니다.",
+        "from": "개인 프로젝트",
+        "category": "Personal",
+        "link": "https://game-hidden-ward.web.app/ko/"
+    },
+    {
+        "title": "「풋노트」 양육자 공동 아기 기록 앱",
+        "time": "2026.12 - 현재",
+        "task": "내부 테스트",
+        "teckStack": [
+            "flutter",
+            "firestore",
+            "kotlin"
+        ],
+        "summary": "번갈아 아기를 돌보며 수유·기저귀·수면·투약을 함께 기록하는 앱입니다. 가족이 쓰고 있습니다.",
+        "from": "개인 프로젝트",
+        "category": "Personal"
+    },
+    {
+        "title": "「냥냥 보호소」 논리 퍼즐 게임",
+        "time": "2026.12 - 현재",
+        "task": "출시 전",
+        "teckStack": [
+            "flutter",
+            "firebase",
+            "typescript"
+        ],
+        "summary": "찍지 않아도 풀리는 레벨을 자동으로 만드는 논리 퍼즐 게임입니다.",
+        "from": "개인 프로젝트",
+        "category": "Personal"
+    },
+    {
         "title": "「신이 쌓는 세계」 Flutter·Firebase 퍼즐 게임",
         "time": "2026.6 - 2026.11",
         "task": "Flutter·Firebase 게임 & AI 코딩 에이전트 병렬 개발",

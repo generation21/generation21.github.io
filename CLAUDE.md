@@ -51,7 +51,7 @@ PR 전에 `npm run build` 를 통과시킨다. 모든 변경에 해당하는 유
 여러 파일을 함께 봐야 하는 연결:
 
 - 사례의 `replaces` 는 `projects.json` 항목의 `title` 과 **글자 그대로** 같아야 한다. 같은 항목은 아래 프로젝트 아카이브에서 빠진다 (사례로 승격된 프로젝트가 두 번 나오지 않게). 프로젝트 제목을 바꾸면 이 값도 같이 바꾼다.
-- `projects.json` 의 `category` 는 `src/data/sections.ts` 의 `categories` 키(`LLM-Service`·`AI-Serving`·`Game`·`AI-Research`·`Web-Application`) 중 하나여야 하고, `papers.json` 은 `Paper`·`AI-Challenge` 중 하나다. 목록에 없는 키는 조용히 화면에서 사라진다. 새 분류는 `sections.ts` 에 먼저 추가한다.
+- `projects.json` 의 `category` 는 `src/data/sections.ts` 의 `categories` 키(`Personal`·`LLM-Service`·`AI-Serving`·`Game`·`AI-Research`·`Web-Application`) 중 하나여야 하고, `papers.json` 은 `Paper`·`AI-Challenge` 중 하나다. 목록에 없는 키는 조용히 화면에서 사라진다. 새 분류는 `sections.ts` 에 먼저 추가한다.
 - 기술 목록 필드명은 `teckStack` (오타지만 `index.astro`·`print.astro` 가 이 이름으로 읽는다). 고치려면 데이터와 페이지를 함께 바꾼다.
 - 데이터의 `image` 필드와 `public/image/` 의 그림은 지금 `index.astro` 가 그리지 않는다.
 - 예전 CRA 시절 경로(`/home`·`/about`·`/projects`·`/papers`)는 `astro.config.mjs` 의 `redirects` 가 홈의 각 섹션으로 보낸다. GitHub Pages 에는 서버 리다이렉트가 없어 즉시 이동하는 HTML 로 만들어진다.

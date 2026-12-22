@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" width="720" height="366" role="img" aria-labelledby="title desc">
+    <title id="title">AI 코딩 에이전트로 개인 프로젝트를 만드는 순서</title>
+    <desc id="desc">본인이 인터뷰에 답해 결정을 확정하면 이슈에 적는다. 이슈마다 worktree 하나에서 구현 에이전트가 PR을 만들고, 앞 대화를 모르는 리뷰 에이전트가 본다. 결함은 구현 에이전트로 되돌아간다. 통과한 PR은 병합해 통합 검사를 하고, 본인이 실기기에서 확인해 찾은 문제를 다시 올린다. 반복된 실패는 규칙과 훅으로 바꾼다.</desc>
+    <style>
+        text { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; fill: #1c1c1e; }
+        .name { font-size: 15px; font-weight: 600; }
+        .name-accent { font-size: 15px; font-weight: 600; fill: #3b5bdb; }
+        .sub { font-size: 13px; fill: #6b6b70; }
+        .body { font-size: 14px; }
+        .label-accent { font-size: 13px; font-weight: 600; fill: #3b5bdb; }
+        .group-label { font-size: 13px; font-weight: 600; fill: #6b6b70; }
+        .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; font-weight: 600; }
+        .box { fill: #ffffff; stroke: #6b6b70; stroke-opacity: 0.45; }
+        .box-accent { fill: #edf1ff; stroke: #3b5bdb; }
+        .panel { fill: none; stroke: #3b5bdb; stroke-opacity: 0.6; }
+        .group { fill: none; stroke: #6b6b70; stroke-opacity: 0.5; stroke-dasharray: 5 4; }
+        .line { fill: none; stroke: #6b6b70; stroke-width: 1.5; }
+        .dot { fill: #3b5bdb; }
+        .head { fill: #6b6b70; }
+        @media (prefers-color-scheme: dark) {
+            text { fill: #ececee; }
+            .name-accent, .label-accent { fill: #8ea4ff; }
+            .sub, .group-label { fill: #9a9aa2; }
+            .box { fill: #1c1c1f; stroke: #9a9aa2; }
+            .box-accent { fill: #20253a; stroke: #8ea4ff; }
+            .panel { stroke: #8ea4ff; }
+            .group { stroke: #9a9aa2; }
+            .line { stroke: #9a9aa2; }
+            .dot { fill: #8ea4ff; }
+            .head { fill: #9a9aa2; }
+        }
+    </style>
+    <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="head" d="M0 0 L10 5 L0 10 z" />
+        </marker>
+    </defs>
+
+    <rect class="box-accent" x="8" y="12" width="200" height="60" rx="8" />
+    <text class="name-accent" x="108" y="37" text-anchor="middle">인터뷰로 결정</text>
+    <text class="sub" x="108" y="58" text-anchor="middle">내가 답함</text>
+    <path class="line" d="M208 42 H258" marker-end="url(#arrow)" />
+    <rect class="box" x="260" y="12" width="200" height="60" rx="8" />
+    <text class="name" x="360" y="37" text-anchor="middle">이슈</text>
+    <text class="sub" x="360" y="58" text-anchor="middle">정한 것 · 하지 않을 것</text>
+    <path class="line" d="M460 42 H510" marker-end="url(#arrow)" />
+    <rect class="box" x="512" y="12" width="200" height="60" rx="8" />
+    <text class="name" x="612" y="37" text-anchor="middle">구현 에이전트</text>
+    <text class="sub" x="612" y="58" text-anchor="middle">이슈마다 worktree 하나</text>
+
+    <path class="line" d="M580 72 V146" marker-end="url(#arrow)" />
+    <text class="sub" x="570" y="113" text-anchor="end">PR</text>
+    <path class="line" d="M644 148 V74" marker-end="url(#arrow)" />
+    <text class="sub" x="654" y="113">결함</text>
+    <rect class="box" x="512" y="148" width="200" height="60" rx="8" />
+    <text class="name" x="612" y="173" text-anchor="middle">리뷰 에이전트</text>
+    <text class="sub" x="612" y="194" text-anchor="middle">새로 띄운 에이전트</text>
+    <path class="line" d="M512 178 H462" marker-end="url(#arrow)" />
+    <rect class="box" x="260" y="148" width="200" height="60" rx="8" />
+    <text class="name" x="360" y="173" text-anchor="middle">병합 · 통합 검사</text>
+    <text class="sub" x="360" y="194" text-anchor="middle">PR끼리 어긋난 곳 확인</text>
+    <path class="line" d="M260 178 H210" marker-end="url(#arrow)" />
+    <rect class="box-accent" x="8" y="148" width="200" height="60" rx="8" />
+    <text class="name-accent" x="108" y="173" text-anchor="middle">실기기 확인</text>
+    <text class="sub" x="108" y="194" text-anchor="middle">내가 써 보고 판단</text>
+    <path class="line" d="M108 148 V74" marker-end="url(#arrow)" />
+    <text class="sub" x="118" y="113">찾은 문제</text>
+
+    <rect class="panel" x="8" y="240" width="704" height="114" rx="12" />
+    <text class="name-accent" x="28" y="270">반복된 실패는 규칙과 훅으로</text>
+    <circle class="dot" cx="32" cy="297" r="3" />
+    <text class="body" x="42" y="302">squash 병합마다 쌓인 PR이 다시 충돌 → merge commit으로 전환</text>
+    <circle class="dot" cx="32" cy="325" r="3" />
+    <text class="body" x="42" y="330">긴 테스트 출력이 맥락을 차지 → 통과는 한 줄, 실패만 보이는 훅</text>
+</svg>

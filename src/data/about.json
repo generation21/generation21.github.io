@@ -4,7 +4,7 @@
             "title": "도비캔버스",
             "time": "2024.09 - 현재",
             "role": "AI Engineer",
-            "description": "팀이 Google Play·App Store에 출시한 LLM 캐릭터 대화 게임 2종(2025.07, 2026.05)의 Unity 클라이언트·서버와 대화 분석 보고서 API, 캐릭터 상태에 따른 컨텍스트 구성, 대화 기반 이미지·음성 생성을 개발하고 운영했습니다. 기획·아트팀이 쓰는 사내 생성형 AI 플랫폼을 React 웹 UI와 Python API로 만들어 Azure와 온프레미스 GPU로 운영했고, 생성 모델의 학습·출시와 GPU 워커 운영을 맡았습니다. Flutter·Firebase 신작 게임은 저장소부터 직접 만들었고, AI 코딩 에이전트로 이슈별 병렬 개발을 하고 있습니다."
+            "description": "팀이 Google Play·App Store에 출시한 LLM 캐릭터 대화 게임 2종(2025.07, 2026.05)의 Unity 클라이언트·서버와 대화 분석 보고서 API, 캐릭터 상태에 따른 컨텍스트 구성, 대화 기반 이미지·음성 생성을 개발하고 운영했습니다. 기획·아트팀이 쓰는 사내 생성형 AI 플랫폼을 React 웹 UI와 Python API로 만들어 Azure와 온프레미스 GPU로 운영했고, 생성 모델의 학습·출시와 GPU 워커 운영을 맡았습니다. Flutter·Firebase 신작 게임은 저장소부터 직접 만들었고, AI 코딩 에이전트가 구현하고 검증하는 하네스를 구축했습니다."
         },
         {
             "title": "엔세이피아 (재직 당시 코코네엠)",
