@@ -4,6 +4,10 @@ summary: "플레이어가 캐릭터에게 선물을 보내면 그 캐릭터의 �
 period: "2025.08 – 2026.11"
 company: "도비캔버스"
 role: "팀 프로젝트 참여 · 팀 GPU 워커 안의 선물 생성 job 담당"
+cover:
+    src: "/image/work/gift-generation/gift-halloween.webp"
+    alt: "선물로 만든 캐릭터 이미지. 할로윈 의상을 입고 검은 고양이를 안고 있다"
+    focus: "38%"
 order: 2
 replaces: "게임 선물 이미지 생성 워커"
 highlights:

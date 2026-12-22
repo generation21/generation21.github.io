@@ -16,17 +16,28 @@ const { work, detailPages, archive, paperGroups, experience } =
             {
                 work.map((w) => (
                     <a class="card" href={`/work/${w.id}/`}>
-                        <p class="meta">
-                            {w.data.company} · {w.data.period} · {w.data.role}
-                        </p>
-                        <h3>{w.data.title}</h3>
-                        <p>{w.data.summary}</p>
-                        <ul>
-                            {w.data.highlights.map((h) => (
-                                <li>{h}</li>
-                            ))}
-                        </ul>
-                        <span class="more">자세히 보기 →</span>
+                        <div>
+                            <p class="meta">
+                                {w.data.company} · {w.data.period} ·{" "}
+                                {w.data.role}
+                            </p>
+                            <h3>{w.data.title}</h3>
+                            <p>{w.data.summary}</p>
+                            <ul>
+                                {w.data.highlights.map((h) => (
+                                    <li>{h}</li>
+                                ))}
+                            </ul>
+                            <span class="more">자세히 보기 →</span>
+                        </div>
+                        {w.data.cover && (
+                            <img
+                                src={w.data.cover.src}
+                                alt={w.data.cover.alt}
+                                style={`object-position: 50% ${w.data.cover.focus}`}
+                                loading="lazy"
+                            />
+                        )}
                     </a>
                 ))
             }

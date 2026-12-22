@@ -4,6 +4,9 @@ summary: "기획·아트팀이 이미지와 영상을 직접 생성할 수 있�
 period: "2026.01 – 2026.11"
 company: "도비캔버스"
 role: "단독 설계·구현·운영"
+cover:
+    src: "/image/work/asset-studio/architecture.svg"
+    alt: "React 웹, Azure Functions, 큐, 로컬 GPU 워커로 이어지는 구조도"
 order: 4
 replaces: "사내 생성형 AI 플랫폼"
 highlights:

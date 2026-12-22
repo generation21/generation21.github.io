@@ -8,7 +8,7 @@ import { contacts } from "../data/contacts";
 import { getSections } from "../data/sections";
 
 const { work, detailPages, archive, paperGroups, experience } =
-    await getSections();
+    await getSections(["god-builds-world", "personal-agent-workflow"]);
 // 지원처별 PDF: PRINT_CASES=slug,slug 로 넣을 사례와 순서를 고르고(대표 사례가 아닌 상세 페이지도 가능),
 // PRINT_HIDE=projects,papers 로 섹션을 뺀다. 본문 안 <div class="replay"> 같은 블록은 PRINT_HIDE=replay 로 뺀다. 둘 다 없으면 공개 PDF 그대로다.
 const pick = process.env.PRINT_CASES?.split(",").map((s) => s.trim());
@@ -273,7 +273,8 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
         margin-bottom: 0;
     }
 
-    /* 연락처는 위 머리글에 주소째 있다 */
+    /* 이름과 연락처는 위 머리글에 있다 */
+    .hero .name,
     .hero .links {
         display: none;
     }

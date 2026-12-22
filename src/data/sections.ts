@@ -4,10 +4,11 @@ import about from "./about.json";
 import projects from "./projects.json";
 import papers from "./papers.json";
 
-export async function getSections() {
+// extraCases: 대표 사례는 아니지만 함께 전문을 실을 사례 (PDF 전체본이 쓴다)
+export async function getSections(extraCases: string[] = []) {
     const allWork = await getCollection("work");
     const work = allWork
-        .filter((w) => w.data.featured)
+        .filter((w) => w.data.featured || extraCases.includes(w.id))
         .sort((a, b) => a.data.order - b.data.order);
     const replaced = new Set(work.map((w) => w.data.replaces));
     // 대표 사례가 아닌 상세 페이지: 아카이브 항목 title → 페이지 주소
