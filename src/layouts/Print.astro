@@ -1,0 +1,93 @@
+---
+// PDF 원본 두 페이지의 공통 껍데기: 머리글·소개·경력 다음에 slot, 마지막에 논문을 그린다.
+import "../styles/print.css";
+import Intro from "../components/Intro.astro";
+import { contacts } from "../data/contacts";
+import { getSections } from "../data/sections";
+
+interface Props {
+    title: string;
+    hide?: Set<string>;
+}
+
+const { title, hide = new Set<string>() } = Astro.props;
+const { paperGroups, experience } = await getSections();
+const home = new URL("/", Astro.site).href;
+const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
+---
+
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>{title}</title>
+    </head>
+    <body class={[...hide].map((h) => `hide-${h}`).join(" ")}>
+        <header class="print-header">
+            <strong>홍승범</strong>
+            <span>
+                {
+                    contacts.map((c) => (
+                        <a href={c.href}>{display(c.href)}</a>
+                    ))
+                }
+                <a href={home}>{display(home)}</a>
+            </span>
+        </header>
+
+        <Intro />
+
+        <section>
+            <h2 class="section-title">경력 · 학력</h2>
+            <ul class="timeline">
+                {
+                    experience.map((e) => (
+                        <li>
+                            <span class="muted">{e.time}</span>
+                            <h3>
+                                {e.title}
+                                <span class="role">{e.role}</span>
+                            </h3>
+                            {e.description && <p>{e.description}</p>}
+                        </li>
+                    ))
+                }
+            </ul>
+        </section>
+
+        <slot />
+
+        {!hide.has("papers") && (
+        <section>
+            <h2 class="section-title">논문 · 챌린지</h2>
+            {
+                paperGroups.map((group) => (
+                    <div class="list-group">
+                        <h3>{group.label}</h3>
+                        <ul class="rows">
+                            {group.items.map((p) => (
+                                <li>
+                                    <span class="when">{p.from}</span>
+                                    <span class="what">
+                                        <a href={p.link}>{p.title.trim()}</a>
+                                        {p.task && (
+                                            <span class="sub">{p.task}</span>
+                                        )}
+                                        {p.summary && (
+                                            <span class="desc">
+                                                {p.summary}
+                                            </span>
+                                        )}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </section>
+        )}
+    </body>
+</html>
