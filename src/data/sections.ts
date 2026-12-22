@@ -18,6 +18,7 @@ export async function getSections() {
     );
 
     const categories = [
+        { key: "Personal", label: "개인 프로젝트" },
         { key: "LLM-Service", label: "LLM 서비스" },
         { key: "AI-Serving", label: "AI 서빙·인프라" },
         { key: "Game", label: "게임" },
