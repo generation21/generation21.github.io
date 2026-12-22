@@ -105,18 +105,26 @@
         "time": "2026.3 - 2026.11",
         "task": "BiRefNet fine-tuning & matting",
         "image": "image/project/ai-research/background-removal.svg",
-        "teckStack": ["pytorch", "BiRefNet", "ToonOut", "chroma key"],
-        "summary": "기획·아트팀용 사내 도구로, 혼자 설계·구현·운영했습니다. 배경 제거 모델 여러 개와 크로마키를 같은 입력으로 비교하고, 애니 스타일 BiRefNet(ToonOut)을 두 게임의 캐릭터 스탠딩 이미지로 fine-tuning했습니다.",
+        "teckStack": [
+            "pytorch",
+            "BiRefNet",
+            "ToonOut",
+            "LTX-2.5 Alpha",
+            "chroma key",
+            "FastAPI",
+            "react"
+        ],
+        "summary": "기획·아트팀용 사내 도구로, 혼자 설계·구현·운영했습니다. 배경 제거 모델 여러 개와 크로마키를 같은 입력으로 비교하고, 애니 스타일 BiRefNet(ToonOut)을 두 게임의 캐릭터 스탠딩 이미지로 fine-tuning했습니다. 크로마키는 배경 밝기의 편차로 허용치를 자동으로 정하게 해, 무채색 배경 33개 클립에서 평균 IoU가 0.862에서 0.945로 올랐습니다(BEN2 마스크를 정답으로 본 값, 한 클립은 0.895에서 0.781로 하락). 최종 납품은 LTX Alpha 결과를 기본으로 두고 깨지는 프레임과 영역만 다른 결과로 바꿨습니다. 작업 화면은 AI 코딩 에이전트와 함께 Gradio에서 FastAPI·React로 옮겼고, GPU 추론과 CPU 작업을 나눠 내보내기와 합성이 추론을 기다리지 않게 했습니다.",
         "from": "도비캔버스",
         "category": "AI-Research"
     },
     {
         "title": "「비정규직 황후」 대화 기능·로어북 파이프라인",
         "time": "2026.3 - 2026.10",
-        "task": "LLM 대화 기능 이식 & 로어북 데이터 생성",
+        "task": "Unity 클라이언트 & LLM 대화 기능·로어북 데이터",
         "image": "image/project/game/empress.svg",
         "teckStack": ["unity", "gemini", "google sheets", "postgreSQL"],
-        "summary": "팀이 2026.05에 Google Play·App Store에 출시한 두 번째 LLM 캐릭터 대화 게임입니다. 팀 개발에 참여해, 동료가 옮겨 온 조건 엔진에 언어별 트리거와 호감도·호칭 조건을 더하고, 스토리 대본에서 Gemini로 로어북 초안을 뽑아 Google Sheets 검수·번역을 거쳐 서버 데이터로 바꾸는 스크립트를 만들었습니다(챕터 1~21).",
+        "summary": "팀이 2026.05에 Google Play·App Store에 출시한 두 번째 LLM 캐릭터 대화 게임입니다. 팀 개발에 참여해, 동료가 옮겨 온 조건 엔진에 언어별 트리거와 호감도·호칭 조건을 더하고, 스토리 대본에서 Gemini로 로어북 초안을 뽑아 Google Sheets 검수·번역을 거쳐 서버 데이터로 바꾸는 스크립트를 만들었습니다(챕터 1~21). Unity 클라이언트에서는 첫 게임을 새 게임으로 바꾸는 작업을 팀원들과 나눠 맡아, 머지 퍼즐 아이템·보드 구성과 튜토리얼, 대화 화면을 만들고 고쳤습니다.",
         "from": "도비캔버스",
         "category": "Game"
     },
@@ -191,10 +199,19 @@
         "time": "2025.1 - 2026.11",
         "task": "LLM 캐릭터 대화형 모바일 게임",
         "image": "image/project/game/verdandi.svg",
-        "teckStack": ["unity", "C#", "postgreSQL"],
-        "summary": "팀이 2025.07에 Google Play·App Store에 출시한 LLM 캐릭터 대화 게임입니다. 프로젝트 시작부터 Unity 클라이언트를 개발했고, 서버 DB·API 개발에 참여했습니다.",
+        "teckStack": ["unity", "C#", "Unity IAP", "FastAPI", "postgreSQL"],
+        "summary": "팀이 2025.07에 Google Play·App Store에 출시한 LLM 캐릭터 대화 게임입니다. 프로젝트 시작부터 Unity 클라이언트를 개발했고, 서버 DB·API 개발에 참여했습니다. 상용 머지 퍼즐 툴킷 위에 버블 아이템, 스프레드형 생성기, 판매 되돌리기, 부스터 모드를 더했고, 자동 합성은 동료와 함께 넣으며 서버 API와 Unity 화면을 구현했습니다. 2026.08~11 라이브 운영에서는 첫 구매 보너스가 두 번 지급되지 않게 서버에서 판정하고, 주간 패키지가 구버전 앱에는 내려가지 않게 했습니다. 선물 목록 창을 새로 만들고, 스킨을 다시 팔 때 지난 이벤트의 타이틀 배경까지 열리지 않도록 복각 기간을 따로 뒀습니다.",
         "from": "도비캔버스",
         "category": "Game"
+    },
+    {
+        "title": "이미지·영상 생성 앱 기능 개발",
+        "time": "2024.9 - 2025.6",
+        "task": "스타일북 등 ComfyUI 기능 job 17종",
+        "teckStack": ["comfyUI", "python", "LoRA", "Flux", "LTX-Video", "FramePack"],
+        "summary": "자사 이미지·영상 생성 앱의 새 기능을 ComfyUI 워크플로와 팀 GPU 배치 워커의 job으로 만들었습니다. 프레임 보간, 얼굴 표정, 고해상도, 광원 효과, 나이 변환, 영상 생성(LTX-Video·Hunyuan·FramePack) 등 17종입니다. 캐릭터를 스티커·키링·아크릴 스탠드 같은 형태로 바꾸는 스타일북은 직접 제안해 채택됐고, 공개 LoRA를 실험하며 테마를 늘렸습니다.",
+        "from": "도비캔버스",
+        "category": "AI-Serving"
     },
     {
         "title": "Claude API 사내 코드 리뷰 봇",
