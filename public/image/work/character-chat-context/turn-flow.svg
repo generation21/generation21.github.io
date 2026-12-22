@@ -46,7 +46,7 @@
 
     <!-- 2. 컨텍스트 구성 -->
     <rect class="group" x="24" y="98" width="472" height="210" rx="12" />
-    <text class="group-label" x="40" y="122">컨텍스트 구성 · 벡터 검색이 아니라 조건 매칭</text>
+    <text class="group-label" x="40" y="122">컨텍스트 구성 · 조건 매칭</text>
 
     <rect class="box" x="40" y="136" width="168" height="72" rx="8" />
     <text class="name" x="124" y="160" text-anchor="middle">캐릭터 상태</text>
@@ -55,7 +55,7 @@
 
     <rect class="box" x="40" y="220" width="168" height="72" rx="8" />
     <text class="name" x="124" y="244" text-anchor="middle">대화 기억</text>
-    <text class="sub" x="124" y="265" text-anchor="middle">최근 대화 20개</text>
+    <text class="sub" x="124" y="265" text-anchor="middle">대화 기록</text>
     <text class="sub" x="124" y="283" text-anchor="middle">요약 · 스냅샷</text>
 
     <rect class="box" x="224" y="136" width="256" height="156" rx="8" />
