@@ -10,7 +10,7 @@ interface Props {
 const siteTitle = "홍승범 · AI Engineer";
 const {
     title,
-    description = "LLM과 생성형 AI를 실제 사용자와 현업이 쓰는 서비스·도구로 만드는 AI 엔지니어 홍승범의 포트폴리오",
+    description = "LLM과 생성형 AI를 사용자와 사내 팀이 실제로 쓰는 서비스·도구로 만드는 AI 엔지니어 홍승범의 포트폴리오",
 } = Astro.props;
 const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
