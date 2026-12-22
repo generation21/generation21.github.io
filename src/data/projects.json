@@ -68,7 +68,7 @@
     {
         "title": "「신이 쌓는 세계」 Flutter·Firebase 퍼즐 게임",
         "time": "2026.6 - 2026.11",
-        "task": "Flutter·Firebase 게임 & AI 코딩 에이전트 병렬 개발",
+        "task": "Flutter·Firebase 게임 & AI 코딩 에이전트 하네스 구축",
         "image": "image/project/game/god-builds-world.svg",
         "teckStack": [
             "flutter",
@@ -138,7 +138,7 @@
     },
     {
         "title": "캐릭터 TTS 학습·다국어 음성 생성",
-        "time": "2025.9 - 2026.6",
+        "time": "2025.6 - 2026.8",
         "task": "Character Text to Speech",
         "image": "image/project/ai-research/character-tts.svg",
         "teckStack": ["GPT-SoVITS", "Qwen3-TTS", "pytorch"],
@@ -162,7 +162,7 @@
     },
     {
         "title": "생성 모델 학습·출시와 GPU 워커 운영",
-        "time": "2025.5 - 2026.6",
+        "time": "2025.5 - 2026.7",
         "task": "Wan2.1·SDXL-LCM 학습 & Runpod 워커",
         "image": "image/project/ai-serving/model-training-serving.svg",
         "teckStack": ["Wan2.1", "SDXL-LCM", "docker", "runpod", "S3"],
