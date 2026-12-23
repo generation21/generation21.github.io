@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 796" width="720" height="796" role="img" aria-labelledby="title desc">
     <title id="title">LLM 캐릭터 대화 서비스의 한 턴 처리 흐름</title>
-    <desc id="desc">사용자 메시지가 WebSocket으로 들어오면 설정 항목 조건 검사로 우선순위 상위 8개를 고르고, 캐릭터 상태와 대화 기억을 더해 프롬프트를 조립한다. 사용자가 고른 공급자로 스트림을 호출하고, 실패는 유형별로 재시도하거나 바로 실패시킨다. 응답은 청크 단위로 보내고, 연결이 끊겨도 백그라운드에서 끝까지 받아 OpenSearch에 저장한다. 메시지 100개마다 원문 근거가 붙은 스냅샷을 만들어 다음 턴의 대화 기억으로 쓴다.</desc>
+    <desc id="desc">사용자 메시지가 WebSocket으로 들어오면 설정 항목 조건 검사로 우선순위 상위 8개를 고르고, 캐릭터 상태와 대화 기억을 더해 프롬프트를 조립한다. 사용자가 고른 공급자로 스트림을 호출하고, 첫 청크를 보내기 전에 실패하면 간격을 늘려 가며 재시도한다. 응답은 청크 단위로 보내고, 연결이 끊겨도 백그라운드에서 끝까지 받아 OpenSearch에 저장한다. 메시지 100개마다 원문 근거가 붙은 스냅샷을 만들어 다음 턴의 대화 기억으로 쓴다.</desc>
     <style>
         text { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; fill: #1c1c1e; }
         .name { font-size: 15px; font-weight: 600; }
@@ -83,9 +83,9 @@
     <rect class="box" x="500" y="392" width="212" height="128" rx="8" />
     <text class="name" x="516" y="416">실패하면</text>
     <text class="sub" x="516" y="440">빈 응답 → 최대 3회 재시도</text>
-    <text class="sub" x="516" y="461">408·409·429·5xx → 백오프</text>
-    <text class="sub" x="528" y="480">1s×2ⁿ · 상한 20s · 첫 청크 전만</text>
-    <text class="sub" x="516" y="504">그 밖의 오류 → 바로 실패</text>
+    <text class="sub" x="516" y="461">첫 청크 전 오류 → 백오프 재시도</text>
+    <text class="sub" x="528" y="480">1s×2ⁿ · 상한 20s</text>
+    <text class="sub" x="516" y="504">첫 청크 뒤 → 재시도하지 않음</text>
 
     <path class="line" d="M260 480 V518" marker-end="url(#arrow)" />
 

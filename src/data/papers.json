@@ -1,8 +1,8 @@
 [
     {
-        "title": "VIPrior 3rd",
+        "title": "VIPriors Object Detection Challenge (3회)",
         "time": "2022.6 - 2022.8",
-        "task": "12th place",
+        "task": "자기지도 학습 backbone 담당 (팀)",
         "image": "image/papers/VIPrior.png",
         "teckStack": [
             "object detection",
@@ -10,7 +10,7 @@
             "datasets"
         ],
         "link": "https://vipriors.github.io/2022/challenges/",
-        "summary": "외부 사전학습 모델을 쓸 수 없는 조건에서 자기지도 학습 backbone을 맡아 Rotation·SimCLR·MoCo v2·SimMIM·MAE를 비교하고, bbox 영역을 잘라 분류하는 사전 과제를 만들었습니다.",
+        "summary": "외부 사전학습 모델을 쓸 수 없는 조건에서 자기지도 학습 backbone을 맡아 Rotation·SimCLR·MoCo v2·SimMIM·MAE를 시험하고, bbox 영역을 잘라 분류하는 사전 학습(pretext task)을 만들었습니다.",
         "from": "ECCV2022",
         "category": "AI-Challenge"
     },
@@ -25,18 +25,19 @@
             "semantic segmentation",
             "object detection"
         ],
-        "link": "https://sisvse.github.io/",
+        "link": "https://conferences.miccai.org/2022/papers/489-Paper2739.html",
         "from": "MICCAI2022",
         "category": "Paper"
     },
 
     {
-        "title": "Self Supervised Knowledge Transfer via Loosely Supervised Auxiliary Tasks",
-        "time": "2022.12",
+        "title": "Self-Supervised Knowledge Transfer via Loosely Supervised Auxiliary Tasks",
+        "time": "2022.1",
         "task": "first author",
         "image": "image/papers/SSKT.png",
         "teckStack": ["Transfer Learning"],
         "link": "https://arxiv.org/abs/2110.12696",
+        "summary": "ImageNet·Places365로 학습한 모델의 출력을 보조 과제로 배우게 하는 전이 학습 방법입니다. 고안·구현·실험·논문 작성을 맡았습니다.",
         "from": "WACV2022",
         "category": "Paper"
     },
@@ -47,13 +48,14 @@
         "image": "image/papers/NeurIPS2021.png",
         "teckStack": ["phase recognition", "datasets"],
         "link": "https://arxiv.org/abs/2110.11626",
+        "summary": "공개 데이터 Cholec80의 annotation에서 전문의가 보기에 틀린 부분을 찾고, 여러 전문의가 합의한 annotation으로 학습했을 때 일반화 성능이 가장 높다는 것을 실험했습니다.",
         "from": "R2C@NeurIPS2021",
         "category": "Paper"
     },
     {
         "title": "HeiSurf: HeiChole Surgical Workflow Analysis and Full Scene Segmentation",
         "time": "2021.5",
-        "task": "3rd, 1st",
+        "task": "Surgical Workflow Analysis 3위 · Full Scene Segmentation 1위 (팀, 2저자·데이터 증강)",
         "image": "image/papers/challenges/heiChole.png",
         "teckStack": ["phase recognition", "semantic segmentation"],
         "link": "https://www.synapse.org/#!Synapse:syn25101790",
@@ -64,7 +66,7 @@
     {
         "title": "PETRAW: PEg TRAnsfer Workflow recognition by different modalities",
         "time": "2021.5",
-        "task": "",
+        "task": "영상 단계 인식·segmentation 담당 (Task 1·3)",
         "image": "image/papers/challenges/petraw.png",
         "teckStack": ["phase recognition", "multimodal learning"],
         "link": "https://www.synapse.org/#!Synapse:syn25147789/wiki/608848",
@@ -74,7 +76,7 @@
     {
         "title": "Epic Kitchen Challenge",
         "time": "2020.5",
-        "task": "Action Recognition 14th (Seen) · 17th (Unseen), Object Detection 1st (team)",
+        "task": "Action Recognition Seen 14위·Unseen 17위, Object Detection Seen 1위·Unseen 2위 (팀)",
         "image": "image/papers/challenges/EpicKitchens.png",
         "teckStack": ["action recognition", "object detection"],
         "link": "https://epic-kitchens.github.io/2020-55.html",
@@ -83,12 +85,12 @@
     },
     {
         "title": "Semi-Supervised Object Detection With Sparsely Annotated Dataset",
-        "time": "2020.7",
+        "time": "2021.9",
         "task": "second author",
         "image": "image/papers/ICIP2020.png",
         "teckStack": ["object detection", "semi-supervised"],
         "link": "https://ieeexplore.ieee.org/abstract/document/9506790",
-        "from": "ICIP2020",
+        "from": "ICIP2021",
         "category": "Paper"
     },
     {

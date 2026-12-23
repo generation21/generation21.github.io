@@ -1,0 +1,245 @@
+/* PDF 원본 페이지(print.astro·print-summary.astro) 전용. global.css 를 먼저 부르고 덮어쓴다 */
+@import "./global.css";
+
+/* 화면 테마와 상관없이 흰 종이에 찍는다 */
+:root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --text: #1c1c1e;
+    --muted: #6b6b70;
+    --line: #e6e3dc;
+    --accent: #3b5bdb;
+    --accent-soft: #edf1ff;
+}
+
+@page {
+    size: A4;
+    margin: 16mm 17mm 18mm;
+}
+
+/* rem 으로 잡힌 크기도 종이 비율로 함께 줄인다 */
+html {
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+body {
+    max-width: 176mm;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.print-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 8.5pt;
+}
+
+.print-header strong {
+    font-size: 10pt;
+}
+
+.print-header span {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+}
+
+.hero {
+    margin-top: 18px;
+}
+
+.hero h1 {
+    margin-bottom: 10px;
+    font-size: 16pt;
+}
+
+.hero .lead {
+    margin-bottom: 12px;
+}
+
+.proof {
+    gap: 6px;
+    margin-bottom: 0;
+}
+
+/* 이름과 연락처는 위 머리글에 있다 */
+.hero .name,
+.hero .links {
+    display: none;
+}
+
+section {
+    margin-top: 24px;
+}
+
+.section-title {
+    margin-bottom: 14px;
+}
+
+/* grid 는 쪽 사이로 나뉘지 않아 경력 전체가 다음 쪽으로 밀리므로 블록으로 쌓는다 */
+.timeline {
+    display: block;
+}
+
+.timeline li + li {
+    margin-top: 8px;
+}
+
+.timeline p {
+    margin-top: 2px;
+}
+
+.toc {
+    break-inside: avoid;
+    margin: 0;
+    padding-left: 20px;
+}
+
+.toc li + li {
+    margin-top: 2px;
+}
+
+.toc .muted {
+    margin-left: 8px;
+    font-size: 8.5pt;
+}
+
+/* 사례·아카이브는 새 쪽에서 시작한다 */
+.case {
+    break-before: page;
+    margin-top: 0;
+}
+
+.case-header {
+    margin-top: 0;
+}
+
+.case-header h1 {
+    margin-top: 0;
+    font-size: 16pt;
+}
+
+.case-header .summary {
+    font-size: 10.5pt;
+}
+
+.prose {
+    margin-top: 24px;
+}
+
+.prose h2 {
+    margin: 28px 0 8px;
+    font-size: 12.5pt;
+}
+
+.prose h3 {
+    margin: 20px 0 6px;
+    font-size: 10.5pt;
+}
+
+h1,
+h2,
+h3 {
+    break-after: avoid;
+}
+
+li,
+tr,
+figure,
+blockquote,
+.case-highlights,
+.rows li,
+.timeline li,
+.prose p:has(> img) {
+    break-inside: avoid;
+}
+
+/* 인쇄 폭은 고정이라 가로 스크롤 대신 폭에 맞춘다 */
+.prose img[src$=".svg"] {
+    width: auto;
+    max-width: 100%;
+    min-width: 0;
+    /* 키 큰 다이어그램이 통째로 다음 쪽으로 밀려 빈칸이 생기지 않게 높이를 묶는다 */
+    max-height: 120mm;
+    margin: 0 auto;
+}
+
+.prose table {
+    display: table;
+}
+
+.prose th,
+.prose td {
+    white-space: normal;
+}
+
+/* 세로 게임 화면은 오른쪽에 작게 띄워 다음 본문이 옆으로 흐르게 한다 (쪽 넘김 빈칸 방지) */
+.prose figure.screen {
+    float: right;
+    width: 130px;
+    margin: 4px 0 12px 20px;
+}
+
+.prose figure.screens {
+    width: 420px;
+    margin: 12px auto;
+    break-inside: avoid;
+}
+
+.rows li {
+    grid-template-columns: 9.5rem 1fr;
+    padding: 8px 0;
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+.hide-replay .replay {
+    display: none;
+}
+
+/* 요약본: 사례 하나가 쪽 사이로 나뉘지 않게 한다 */
+.digest {
+    display: flow-root;
+    break-inside: avoid;
+}
+
+.digest + .digest {
+    margin-top: 32px;
+}
+
+.digest h3 {
+    margin: 0 0 4px;
+    font-size: 13pt;
+}
+
+.digest p {
+    margin: 0 0 8px;
+}
+
+.digest ul {
+    padding-left: 18px;
+    margin: 0 0 8px;
+}
+
+.digest img {
+    display: block;
+    max-width: 100%;
+    max-height: 90mm;
+    margin: 12px auto 0;
+}
+
+.digest img:not([src$=".svg"]) {
+    float: right;
+    width: 130px;
+    margin: 0 0 8px 20px;
+}

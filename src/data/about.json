@@ -4,18 +4,18 @@
             "title": "도비캔버스",
             "time": "2024.09 - 현재",
             "role": "AI Engineer",
-            "description": "팀이 Google Play·App Store에 출시한 LLM 캐릭터 대화 게임 2종(2025.07, 2026.05)의 Unity 클라이언트·서버와 대화 분석 보고서 API, 캐릭터 상태에 따른 컨텍스트 구성, 대화 기반 이미지·음성 생성을 개발하고 운영했습니다. 기획·아트팀이 쓰는 사내 생성형 AI 플랫폼을 React 웹 UI와 Python API로 만들어 Azure와 온프레미스 GPU로 운영했고, 생성 모델의 학습·출시와 GPU 워커 운영을 맡았습니다. Flutter·Firebase 신작 게임은 저장소부터 직접 만들었고, AI 코딩 에이전트가 구현하고 검증하는 하네스를 구축했습니다."
+            "description": "LLM 캐릭터 대화 게임 2종 (팀, 2025.07·2026.05 출시): Unity 클라이언트와 서버 개발에 참여했고, 그 안에서 상황별 컨텍스트 조건, 대화 분석 보고서, LLM 실패 처리를 맡았습니다.\n대화 모델 평가: 모델 6종을 같은 질문으로 비교했고, 이후 더 저렴한 모델로 바꾸자고 제안해 승인받았습니다.\n이미지·음성·영상 생성 (팀 GPU 워커): 선물·영상 편지 생성 job, 생성 모델 학습, 워커의 Runpod 이전과 장애 수정을 맡았습니다.\n사내 생성형 AI 플랫폼 (단독): 기획·아트팀이 쓰는 웹 UI·API·GPU 워커를 만들어 운영했습니다.\nFlutter·Firebase 신작 게임 (미출시): 저장소부터 만들고, AI 코딩 에이전트가 구현하고 검증하는 하네스를 구축했습니다."
         },
         {
             "title": "엔세이피아 (재직 당시 코코네엠)",
             "time": "2022.11 - 2024.08",
             "role": "AI Engineer",
-            "description": "맞춤형 디지털 패션 아이템 제작을 지원하는 AI 도구인 'Cocone Design Assistant (CoDA)'의 이미지 생성 모델 개발과 웹 기능 추가·유지보수를 담당했습니다. Runpod Serverless 추론 인프라와 테마 글로 이미지를 찾는 Vector DB 검색을 만들었고, 색 변환 요청을 AWS EKS Job으로 처리하는 구조에서 Job 생성 코드와 Karpenter 설정을 맡았습니다. Claude API로 사내 코드 리뷰 봇도 만들었습니다."
+            "description": "맞춤형 디지털 패션 아이템 제작을 지원하는 AI 도구인 'Cocone Design Assistant (CoDA)'의 이미지 생성 모델 개발과 웹 기능 추가·유지보수를 담당했습니다. Runpod Serverless 추론 인프라와 테마 글로 이미지를 찾는 Vector DB 검색을 만들었고, 색 변환 요청을 AWS EKS Job으로 처리하는 구조에서 Job 생성 코드와 Karpenter 설정을 맡았습니다."
         },
         {
             "title": "휴톰",
             "time": "2019.10 - 2022.11",
-            "role": "Deep learning Researcher",
+            "role": "Research Engineer",
             "description": "외과 수술 영상 분석·검토 제품 'Surggram' 개발에 참여해, 수술 단계 인식(Surgical Phase Recognition) 기능의 연구·개발을 주로 맡았습니다."
         }
     ],
@@ -24,7 +24,7 @@
             "title": "인하대학교",
             "time": "2017.05 - 2019.09",
             "role": "Deep learning Researcher",
-            "description": "학부연구생으로 연구실의 국책·기업 연구 과제에 참여했고, 행동 인식·색 변환·이상 소리 분류를 연구했습니다."
+            "description": "연구실의 국책·기업 연구 과제에 참여해 행동 인식·색 변환·이상 소리 분류를 연구했습니다."
         },
         {
             "title": "인하대학교",

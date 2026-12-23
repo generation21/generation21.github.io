@@ -1,9 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import Intro from "../components/Intro.astro";
+import ProjectRow from "../components/ProjectRow.astro";
 import { getSections } from "../data/sections";
 
-const { work, detailPages, archive, paperGroups, experience } =
+const { work, detailPages, picked, folded, paperGroups, experience } =
     await getSections();
 ---
 
@@ -16,17 +17,28 @@ const { work, detailPages, archive, paperGroups, experience } =
             {
                 work.map((w) => (
                     <a class="card" href={`/work/${w.id}/`}>
-                        <p class="meta">
-                            {w.data.company} · {w.data.period} · {w.data.role}
-                        </p>
-                        <h3>{w.data.title}</h3>
-                        <p>{w.data.summary}</p>
-                        <ul>
-                            {w.data.highlights.map((h) => (
-                                <li>{h}</li>
-                            ))}
-                        </ul>
-                        <span class="more">자세히 보기 →</span>
+                        <div>
+                            <p class="meta">
+                                {w.data.company} · {w.data.period} ·{" "}
+                                {w.data.role}
+                            </p>
+                            <h3>{w.data.title}</h3>
+                            <p>{w.data.summary}</p>
+                            <ul>
+                                {w.data.highlights.map((h) => (
+                                    <li>{h}</li>
+                                ))}
+                            </ul>
+                            <span class="more">자세히 보기 →</span>
+                        </div>
+                        {w.data.cover && (
+                            <img
+                                src={w.data.cover.src}
+                                alt={w.data.cover.alt}
+                                style={`object-position: 50% ${w.data.cover.focus}`}
+                                loading="lazy"
+                            />
+                        )}
                     </a>
                 ))
             }
@@ -44,7 +56,7 @@ const { work, detailPages, archive, paperGroups, experience } =
                             {e.title}
                             <span class="role">{e.role}</span>
                         </h3>
-                        {e.description && <p>{e.description}</p>}
+                        {e.description?.split("\n").map((line) => <p>{line}</p>)}
                     </li>
                 ))
             }
@@ -53,46 +65,36 @@ const { work, detailPages, archive, paperGroups, experience } =
 
     <section id="projects">
         <h2 class="section-title">그 밖의 프로젝트</h2>
-        {
-            archive.map((group) => (
-                <div class="list-group">
-                    <h3>{group.label}</h3>
-                    <ul class="rows">
-                        {group.items.map((p) => (
-                            <li>
-                                <span class="when">{p.time}</span>
-                                <span class="what">
-                                    {detailPages.has(p.title) ? (
-                                        <a href={detailPages.get(p.title)}>
-                                            {p.title} →
-                                        </a>
-                                    ) : p.link ? (
-                                        <a
-                                            href={p.link}
-                                            target="_blank"
-                                            rel="noreferrer"
-                                        >
-                                            {p.title}
-                                        </a>
-                                    ) : (
-                                        p.title
-                                    )}
-                                    {p.summary && (
-                                        <span class="desc">{p.summary}</span>
-                                    )}
-                                    <span class="sub">
-                                        {p.task} · {p.from}
-                                    </span>
-                                    <span class="sub">
-                                        {p.teckStack.join(", ")}
-                                    </span>
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            ))
-        }
+        <ul class="rows">
+            {
+                picked.map((p) => (
+                    <ProjectRow
+                        project={p}
+                        detailPage={detailPages.get(p.title)}
+                    />
+                ))
+            }
+        </ul>
+        <details class="fold">
+            <summary>
+                나머지 {folded.reduce((n, g) => n + g.items.length, 0)}개 전체 보기
+            </summary>
+            {
+                folded.map((group) => (
+                    <div class="list-group">
+                        <h3>{group.label}</h3>
+                        <ul class="rows">
+                            {group.items.map((p) => (
+                                <ProjectRow
+                                    project={p}
+                                    detailPage={detailPages.get(p.title)}
+                                />
+                            ))}
+                        </ul>
+                    </div>
+                ))
+            }
+        </details>
     </section>
 
     <section id="papers">

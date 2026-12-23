@@ -1,69 +1,54 @@
 [
     {
-        "title": "AI 코딩 에이전트로 게임과 앱 만들기",
-        "time": "2026.9 - 현재",
-        "task": "개인 프로젝트 개발 방식",
+        "title": "캐릭터 영상 배경 제거",
+        "time": "2026.3 - 2026.11",
+        "task": "BiRefNet fine-tuning & matting",
+        "image": "image/project/ai-research/background-removal.svg",
         "teckStack": [
-            "claude code",
-            "git worktree"
+            "pytorch",
+            "BiRefNet",
+            "ToonOut",
+            "LTX-2.5 Alpha",
+            "chroma key",
+            "FastAPI",
+            "react"
         ],
-        "from": "개인 프로젝트",
-        "category": "Personal"
+        "brief": "배경 제거 모델을 두 게임의 캐릭터 이미지로 fine-tuning하고, 기획·아트팀용 사내 도구로 혼자 만들어 운영",
+        "summary": "기획·아트팀용 사내 도구로, 혼자 설계·구현·운영했습니다. 배경 제거 모델 여러 개와 크로마키를 같은 입력으로 비교하고, 애니 스타일 BiRefNet(ToonOut)을 두 게임의 캐릭터 스탠딩 이미지로 fine-tuning했습니다. 크로마키는 배경 밝기의 편차로 허용치를 자동으로 정하게 해, 무채색 배경 33개 클립에서 평균 IoU가 0.862에서 0.945로 올랐습니다(BEN2 마스크를 정답으로 본 값, 한 클립은 0.895에서 0.781로 하락). 최종 납품은 LTX Alpha 결과를 기본으로 두고 깨지는 프레임과 영역만 다른 결과로 바꿨습니다. 작업 화면은 AI 코딩 에이전트와 함께 Gradio에서 FastAPI·React로 옮겼고, GPU 추론과 CPU 작업을 나눠 내보내기와 합성이 추론을 기다리지 않게 했습니다.",
+        "from": "도비캔버스",
+        "category": "AI-Research"
     },
     {
-        "title": "「달빛 마을」 합성 퍼즐 게임",
-        "time": "2026.9 - 현재",
-        "task": "Google Play 출시",
-        "teckStack": [
-            "flutter",
-            "firebase",
-            "AdMob"
-        ],
-        "summary": "꽃과 건물을 셋씩 합치고 꼬마 사신의 길을 막는 오프라인 우선 퍼즐 게임입니다.",
-        "from": "개인 프로젝트",
-        "category": "Personal",
-        "link": "https://play.google.com/store/apps/details?id=dev.moonlit.moonlit_village"
+        "title": "생성 모델 학습·출시와 GPU 워커 운영",
+        "time": "2025.5 - 2026.7",
+        "task": "Wan2.1·SDXL-LCM 학습 & Runpod 워커",
+        "image": "image/project/ai-serving/model-training-serving.svg",
+        "teckStack": ["Wan2.1", "SDXL-LCM", "docker", "runpod", "S3"],
+        "brief": "대기 모션 LoRA와 SDXL-LCM을 학습해 자사 이미지 생성 앱에 넣고, 팀 GPU 워커를 Docker 이미지로 만들어 Runpod으로 이전",
+        "summary": "팀 GPU 워커 저장소에서 모델 학습·출시와 워커 운영을 맡았습니다. Wan2.1 대기 모션 LoRA와 SDXL-LCM을 학습해 자사 이미지 생성 앱에 넣었습니다. Docker 이미지를 만들어 GPU 워커를 Runpod RTX 4090으로 옮기고, 서버 설치와 새 버전 반영을 담당했습니다. 오류 뒤 워커가 돌아오지 않는 문제는 여러 차례 고친 끝에, ComfyUI가 종료 신호(SIGTERM)를 받고도 꺼지지 않아 재시작이 막히던 것을 찾아 고쳤습니다.",
+        "from": "도비캔버스",
+        "category": "AI-Serving"
     },
     {
-        "title": "두뇌 게임 웹 포털 (비공식 팬 작품)",
-        "time": "2026.11 - 현재",
-        "task": "웹 공개",
-        "teckStack": [
-            "react",
-            "typescript",
-            "firebase",
-            "fastText"
-        ],
-        "summary": "초대 링크로 모여 두뇌 게임 5종을 하는 실시간 웹 게임입니다.",
-        "from": "개인 프로젝트",
-        "category": "Personal",
-        "link": "https://game-hidden-ward.web.app/ko/"
+        "title": "이미지·영상 생성 앱 기능 개발",
+        "time": "2024.9 - 2025.6",
+        "task": "스타일북 등 ComfyUI 기능 job 17종",
+        "teckStack": ["comfyUI", "python", "LoRA", "Flux", "LTX-Video", "FramePack"],
+        "brief": "자사 앱의 ComfyUI 생성 기능 17종을 팀 GPU 워커의 job으로 만들고, 캐릭터를 스티커·키링 등으로 바꾸는 스타일북을 제안해 채택",
+        "summary": "자사 이미지·영상 생성 앱의 새 기능을 ComfyUI 워크플로와 팀 GPU 배치 워커의 job으로 만들었습니다. 프레임 보간, 얼굴 표정, 고해상도, 광원 효과, 나이 변환, 영상 생성(LTX-Video·Hunyuan·FramePack) 등 17종입니다. 캐릭터를 스티커·키링·아크릴 스탠드 같은 형태로 바꾸는 스타일북은 직접 제안해 채택됐고, 공개 LoRA를 실험하며 테마를 늘렸습니다.",
+        "from": "도비캔버스",
+        "category": "AI-Serving"
     },
     {
-        "title": "「풋노트」 양육자 공동 아기 기록 앱",
-        "time": "2026.12 - 현재",
-        "task": "내부 테스트",
-        "teckStack": [
-            "flutter",
-            "firestore",
-            "kotlin"
-        ],
-        "summary": "번갈아 아기를 돌보며 수유·기저귀·수면·투약을 함께 기록하는 앱입니다. 가족이 쓰고 있습니다.",
-        "from": "개인 프로젝트",
-        "category": "Personal"
-    },
-    {
-        "title": "「냥냥 보호소」 논리 퍼즐 게임",
-        "time": "2026.12 - 현재",
-        "task": "출시 전",
-        "teckStack": [
-            "flutter",
-            "firebase",
-            "typescript"
-        ],
-        "summary": "찍지 않아도 풀리는 레벨을 자동으로 만드는 논리 퍼즐 게임입니다.",
-        "from": "개인 프로젝트",
-        "category": "Personal"
+        "title": "「비정규직 황후」 대화 기능·로어북 파이프라인",
+        "time": "2026.3 - 2026.10",
+        "task": "Unity 클라이언트 & LLM 대화 기능·로어북 데이터",
+        "image": "image/project/game/empress.svg",
+        "teckStack": ["unity", "gemini", "google sheets", "postgreSQL"],
+        "brief": "대본에서 Gemini로 캐릭터 설정 초안을 뽑고, 기획자가 Google Sheets에서 검수하면 번역해 서버 데이터로 바꾸는 파이프라인 (팀 출시작)",
+        "summary": "팀이 2026.05에 Google Play·App Store에 출시한 두 번째 LLM 캐릭터 대화 게임입니다. 팀 개발에 참여해, 동료가 옮겨 온 조건 엔진에 언어별 트리거와 호감도·호칭 조건을 더하고, 스토리 대본에서 Gemini로 로어북 초안을 뽑아 Google Sheets 검수·번역을 거쳐 서버 데이터로 바꾸는 스크립트를 만들었습니다(챕터 1~21). Unity 클라이언트에서는 첫 게임을 새 게임으로 바꾸는 작업을 팀원들과 나눠 맡아, 머지 퍼즐 아이템·보드 구성과 튜토리얼, 대화 화면을 만들고 고쳤습니다.",
+        "from": "도비캔버스",
+        "category": "Game"
     },
     {
         "title": "「신이 쌓는 세계」 Flutter·Firebase 퍼즐 게임",
@@ -78,8 +63,78 @@
             "AdMob SSV",
             "claude code"
         ],
+        "brief": "AI 코딩 에이전트가 구현하고 검증하는 하네스를 구축해 만든 물리 머지 퍼즐 게임 (2026.11 기준 미출시)",
+        "summary": "물리 머지 퍼즐 게임의 저장소를 만들고 Claude Code로 클라이언트·서버 대부분을 구현했습니다. 에이전트가 구현하고 검증하도록 검증 스크립트·훅·작업 규칙으로 하네스를 구축하고, 올라온 PR을 확인해 통합했습니다(2026.11 기준 미출시).",
         "from": "도비캔버스",
         "category": "Game"
+    },
+    {
+        "title": "AI 코딩 에이전트로 게임과 앱 만들기",
+        "time": "2026.9 - 현재",
+        "task": "개인 프로젝트 개발 방식",
+        "teckStack": [
+            "claude code",
+            "git worktree"
+        ],
+        "brief": "기획·실기기 테스트는 직접 하고 구현·리뷰는 Claude Code에 맡겨 게임 세 개와 앱 하나를 만드는 방식",
+        "summary": "기획과 실기기 테스트는 제가 하고, 구현과 코드 리뷰는 Claude Code에 맡겨 게임 세 개와 앱 하나를 만들고 있습니다.",
+        "from": "개인 프로젝트",
+        "category": "Personal"
+    },
+    {
+        "title": "「달빛 마을」 합성 퍼즐 게임",
+        "time": "2026.9 - 현재",
+        "task": "Google Play 출시 · 기획·실기기 테스트 (구현은 Claude Code)",
+        "teckStack": [
+            "flutter",
+            "firebase",
+            "AdMob"
+        ],
+        "summary": "꽃과 건물을 셋씩 합치고 꼬마 사신의 길을 막는 오프라인 우선 퍼즐 게임입니다.",
+        "from": "개인 프로젝트",
+        "category": "Personal",
+        "link": "https://play.google.com/store/apps/details?id=dev.moonlit.moonlit_village"
+    },
+    {
+        "title": "두뇌 게임 웹 포털 (비공식 팬 작품)",
+        "time": "2026.11 - 현재",
+        "task": "웹 공개 · 기획·실기기 테스트 (구현은 Claude Code)",
+        "teckStack": [
+            "react",
+            "typescript",
+            "firebase",
+            "fastText"
+        ],
+        "summary": "초대 링크로 모여 두뇌 게임 5종을 하는 실시간 웹 게임입니다.",
+        "from": "개인 프로젝트",
+        "category": "Personal",
+        "link": "https://game-hidden-ward.web.app/ko/"
+    },
+    {
+        "title": "「풋노트」 양육자 공동 아기 기록 앱",
+        "time": "2026.12 - 현재",
+        "task": "내부 테스트 · 기획·실기기 테스트 (구현은 Claude Code)",
+        "teckStack": [
+            "flutter",
+            "firestore",
+            "kotlin"
+        ],
+        "summary": "번갈아 아기를 돌보며 수유·기저귀·수면·투약을 함께 기록하는 앱입니다. 가족이 쓰고 있습니다.",
+        "from": "개인 프로젝트",
+        "category": "Personal"
+    },
+    {
+        "title": "「냥냥 보호소」 논리 퍼즐 게임",
+        "time": "2026.12 - 현재",
+        "task": "출시 전 · 기획·실기기 테스트 (구현은 Claude Code)",
+        "teckStack": [
+            "flutter",
+            "firebase",
+            "typescript"
+        ],
+        "summary": "찍지 않아도 풀리는 레벨을 자동으로 만드는 논리 퍼즐 게임입니다.",
+        "from": "개인 프로젝트",
+        "category": "Personal"
     },
     {
         "title": "모바일 게임 릴리스·크래시 수정",
@@ -99,34 +154,6 @@
         "teckStack": ["LLM evaluation", "claude", "gemini", "openai"],
         "from": "도비캔버스",
         "category": "LLM-Service"
-    },
-    {
-        "title": "캐릭터 영상 배경 제거",
-        "time": "2026.3 - 2026.11",
-        "task": "BiRefNet fine-tuning & matting",
-        "image": "image/project/ai-research/background-removal.svg",
-        "teckStack": [
-            "pytorch",
-            "BiRefNet",
-            "ToonOut",
-            "LTX-2.5 Alpha",
-            "chroma key",
-            "FastAPI",
-            "react"
-        ],
-        "summary": "기획·아트팀용 사내 도구로, 혼자 설계·구현·운영했습니다. 배경 제거 모델 여러 개와 크로마키를 같은 입력으로 비교하고, 애니 스타일 BiRefNet(ToonOut)을 두 게임의 캐릭터 스탠딩 이미지로 fine-tuning했습니다. 크로마키는 배경 밝기의 편차로 허용치를 자동으로 정하게 해, 무채색 배경 33개 클립에서 평균 IoU가 0.862에서 0.945로 올랐습니다(BEN2 마스크를 정답으로 본 값, 한 클립은 0.895에서 0.781로 하락). 최종 납품은 LTX Alpha 결과를 기본으로 두고 깨지는 프레임과 영역만 다른 결과로 바꿨습니다. 작업 화면은 AI 코딩 에이전트와 함께 Gradio에서 FastAPI·React로 옮겼고, GPU 추론과 CPU 작업을 나눠 내보내기와 합성이 추론을 기다리지 않게 했습니다.",
-        "from": "도비캔버스",
-        "category": "AI-Research"
-    },
-    {
-        "title": "「비정규직 황후」 대화 기능·로어북 파이프라인",
-        "time": "2026.3 - 2026.10",
-        "task": "Unity 클라이언트 & LLM 대화 기능·로어북 데이터",
-        "image": "image/project/game/empress.svg",
-        "teckStack": ["unity", "gemini", "google sheets", "postgreSQL"],
-        "summary": "팀이 2026.05에 Google Play·App Store에 출시한 두 번째 LLM 캐릭터 대화 게임입니다. 팀 개발에 참여해, 동료가 옮겨 온 조건 엔진에 언어별 트리거와 호감도·호칭 조건을 더하고, 스토리 대본에서 Gemini로 로어북 초안을 뽑아 Google Sheets 검수·번역을 거쳐 서버 데이터로 바꾸는 스크립트를 만들었습니다(챕터 1~21). Unity 클라이언트에서는 첫 게임을 새 게임으로 바꾸는 작업을 팀원들과 나눠 맡아, 머지 퍼즐 아이템·보드 구성과 튜토리얼, 대화 화면을 만들고 고쳤습니다.",
-        "from": "도비캔버스",
-        "category": "Game"
     },
     {
         "title": "사내 생성형 AI 플랫폼",
@@ -149,8 +176,8 @@
         "time": "2025.6 - 2026.8",
         "task": "Character Text to Speech",
         "image": "image/project/ai-research/character-tts.svg",
-        "teckStack": ["GPT-SoVITS", "Qwen3-TTS", "pytorch"],
-        "summary": "모델 학습과 음성 생성을 맡았습니다. 검수한 한국어·일본어 데이터로 캐릭터 GPT-SoVITS를 재학습하고 Qwen3-TTS fine-tuning과 비교했으며, 챕터별 한·일·영·중 음성을 생성했습니다. 음성 리뷰 사이트는 동료와 함께 만들었습니다.",
+        "teckStack": ["GPT-SoVITS", "Qwen3-TTS", "ElevenLabs", "pytorch"],
+        "summary": "모델 학습과 음성 생성을 맡았습니다. 검수한 한국어·일본어 데이터로 캐릭터 GPT-SoVITS를 재학습했습니다. Qwen3-TTS fine-tuning과 들어 보며 비교했지만 뚜렷한 개선이 없어 GPT-SoVITS를 유지했습니다. 2026.06에는 「멸망한 세계의 신이 되었다」의 스토리 음성을 ElevenLabs로 만든 음성으로 바꾸며 생성·검수·적용을 맡았습니다. 음성 리뷰 사이트는 동료와 함께 만들었습니다.",
         "from": "도비캔버스",
         "category": "AI-Research"
     },
@@ -165,16 +192,6 @@
             "Qwen Image Edit",
             "Z-Image-Turbo"
         ],
-        "from": "도비캔버스",
-        "category": "AI-Serving"
-    },
-    {
-        "title": "생성 모델 학습·출시와 GPU 워커 운영",
-        "time": "2025.5 - 2026.7",
-        "task": "Wan2.1·SDXL-LCM 학습 & Runpod 워커",
-        "image": "image/project/ai-serving/model-training-serving.svg",
-        "teckStack": ["Wan2.1", "SDXL-LCM", "docker", "runpod", "S3"],
-        "summary": "팀 GPU 워커 저장소에서 모델 학습·출시와 워커 운영을 맡았습니다. Wan2.1 대기 모션 LoRA와 SDXL-LCM을 학습해 자사 이미지 생성 앱에 넣었습니다. Docker 이미지를 만들어 GPU 워커를 Runpod RTX 4090으로 옮기고, 서버 설치와 새 버전 반영을 담당했습니다. 오류 뒤 워커가 돌아오지 않는 문제는 여러 차례 고친 끝에, ComfyUI가 종료 신호(SIGTERM)를 받고도 꺼지지 않아 재시작이 막히던 것을 찾아 고쳤습니다.",
         "from": "도비캔버스",
         "category": "AI-Serving"
     },
@@ -205,24 +222,6 @@
         "category": "Game"
     },
     {
-        "title": "이미지·영상 생성 앱 기능 개발",
-        "time": "2024.9 - 2025.6",
-        "task": "스타일북 등 ComfyUI 기능 job 17종",
-        "teckStack": ["comfyUI", "python", "LoRA", "Flux", "LTX-Video", "FramePack"],
-        "summary": "자사 이미지·영상 생성 앱의 새 기능을 ComfyUI 워크플로와 팀 GPU 배치 워커의 job으로 만들었습니다. 프레임 보간, 얼굴 표정, 고해상도, 광원 효과, 나이 변환, 영상 생성(LTX-Video·Hunyuan·FramePack) 등 17종입니다. 캐릭터를 스티커·키링·아크릴 스탠드 같은 형태로 바꾸는 스타일북은 직접 제안해 채택됐고, 공개 LoRA를 실험하며 테마를 늘렸습니다.",
-        "from": "도비캔버스",
-        "category": "AI-Serving"
-    },
-    {
-        "title": "Claude API 사내 코드 리뷰 봇",
-        "time": "2024.7 - 2024.7",
-        "task": "GitLab 댓글 & pre-commit 코드 리뷰",
-        "image": "image/project/ai-serving/code-review-bot.svg",
-        "teckStack": ["claude", "gitlab", "pre-commit"],
-        "from": "엔세이피아",
-        "category": "AI-Serving"
-    },
-    {
         "title": "디자이너용 AI 도구 고도화",
         "time": "2023.7 - 2024.8",
         "task": "Runpod Serverless 추론 & 테마 글로 이미지 검색",
@@ -235,6 +234,7 @@
             "vector DB",
             "segmentation"
         ],
+        "summary": "디자이너용 이미지 생성 도구에 Runpod Serverless 추론과, 테마 글로 어울리는 이미지를 찾는 Vector DB 검색을 만들었습니다.",
         "from": "엔세이피아",
         "category": "AI-Serving"
     },
@@ -250,6 +250,7 @@
             "karpenter",
             "AWS EKS"
         ],
+        "brief": "게임 아이템 색 변환 요청 수에 따라 AWS EKS Job을 띄우는 구조에서 Job 생성 코드와 Karpenter 설정을 담당",
         "summary": "게임 아이템 색 변환 요청을 비동기 큐에 넣고, 요청 수에 따라 AWS EKS에 Docker Job을 띄우는 구조입니다. Job 생성 코드와 yaml을 작성하고 Karpenter를 설치·설정했습니다. 구성 중 Spot이 부족해 노드가 뜨지 않아 On-Demand와 다른 인스턴스 유형을 추가했습니다.",
         "from": "엔세이피아",
         "category": "AI-Serving"
@@ -260,7 +261,6 @@
         "task": "webpage",
         "image": "image/project/side-project/portfolio.png",
         "teckStack": ["react", "html", "css"],
-        "link": "https://generation21.github.io/",
         "from": "개인 프로젝트",
         "category": "Web-Application"
     },
@@ -299,7 +299,7 @@
         "category": "AI-Research"
     },
     {
-        "title": "diet",
+        "title": "다이어트 팩트 폭력 Bot",
         "time": "2023.5 - 2023.5",
         "task": "webpage & chatgpt",
         "image": "image/project/side-project/pig.png",
@@ -337,7 +337,7 @@
         "task": "Instrument Key point Estimation",
         "image": "image/project/ai-research/instrument.png",
         "teckStack": ["pytorch", "pose estimation"],
-        "summary": "EndoVis'15 데이터로 수술 도구 keypoint 추정 논문 모델을 구현했습니다. 논문 설정으로는 재현되지 않아 loss 가중치·옵티마이저·augmentation을 바꿔 가며 맞췄고, rotation augmentation이 없으면 학습되지 않는다는 것을 확인했습니다.",
+        "summary": "EndoVis'15 데이터로 수술 도구 keypoint 추정 논문 모델을 구현했습니다. 논문 설정으로는 재현되지 않아 loss 가중치·옵티마이저·augmentation을 바꿔 가며 학습을 안정시켰고, rotation augmentation이 없으면 학습되지 않는다는 것을 확인했습니다.",
         "from": "휴톰",
         "category": "AI-Research"
     },
@@ -347,17 +347,18 @@
         "task": "Phase Recognition",
         "image": "image/project/ai-research/surgical_workflow_recognition.png",
         "teckStack": ["MMAction2", "pytorch", "python"],
-        "summary": "로봇 위암 절제술 영상 100개를 27개 단계로 나눈 데이터로 영상 인식 모델을 학습해, 3-fold 교차검증 평균 Accuracy 77.34(앙상블)를 얻고 추론 기능을 Docker 이미지로 ML Ops 팀에 넘겼습니다.",
+        "brief": "로봇 위암 절제술 영상 100개로 27개 class(수술 단계 21·비수술 6)를 구분하는 모델을 학습하고, 추론 기능을 Docker 이미지로 전달. 3-fold 평균 Accuracy 77.34% (앙상블)",
+        "summary": "로봇 위암 절제술 영상 100개를 27개 class(수술 단계 21·비수술 6)로 나눈 데이터로 영상 인식 모델을 학습해, 3-fold 교차검증 평균 Accuracy 77.34%(앙상블)를 얻고 추론 기능을 Docker 이미지로 ML Ops 팀에 넘겼습니다.",
         "from": "휴톰",
         "category": "AI-Research"
     },
     {
-        "title": "SBA Project",
+        "title": "수술 단계 인식·내비게이션 연동 (국가정책연구 과제)",
         "time": "2021.09 - 2021.10",
         "task": "Phase Recognition",
         "image": "image/project/ai-research/SBAProject.jpeg",
         "teckStack": ["pytorch", "socket", "pyQt5"],
-        "summary": "국가정책연구 과제. 로봇 위암 절제술 중 위 주변 혈관을 자르는 단계를 SlowFast로 인식하고(6개 class, 검증 Accuracy 90.56), 현재 단계를 socket으로 수술 내비게이션 프로그램에 실시간 전달했습니다. 모델의 class와 내비게이션 화면의 수술적 의미가 맞지 않아, 수술실 간호사와 class를 다시 정의했습니다.",
+        "summary": "로봇 위암 절제술 중 위 주변 혈관을 자르는 단계를 SlowFast로 인식하고(6개 class, 학습 80·검증 20 분할의 검증 Accuracy 90.56%), 현재 단계를 socket으로 수술 내비게이션 프로그램에 실시간 전달했습니다. 모델의 class와 내비게이션 화면의 수술적 의미가 맞지 않아, 수술실 간호사와 class를 다시 정의했습니다.",
         "from": "휴톰",
         "category": "AI-Research"
     },
@@ -367,7 +368,7 @@
         "task": "action recognition",
         "image": "image/project/ai-research/Pose_estimation.png",
         "teckStack": ["OpenPose", "pose estimation", "LSTM", "python"],
-        "summary": "노인 복지 회관 등에서 11개 동작 데이터를 직접 모아, OpenPose skeleton과 LSTM으로 동작을 인식하고 출력 확률에 임계값을 두어 이상 상태를 가려냈습니다. class별 70% 이상, 평균 86%.",
+        "summary": "노인 복지 회관 등에서 11개 동작 데이터를 직접 모아, OpenPose skeleton과 LSTM으로 동작을 인식하고 출력 확률에 임계값을 두어 이상 상태를 가려냈습니다. 동작 인식 정확도는 class별 70% 이상, 평균 86%입니다.",
         "from": "인하대학교",
         "category": "AI-Research"
     },
