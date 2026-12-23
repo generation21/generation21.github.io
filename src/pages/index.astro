@@ -56,7 +56,7 @@ const { work, detailPages, picked, folded, paperGroups, experience } =
                             {e.title}
                             <span class="role">{e.role}</span>
                         </h3>
-                        {e.description && <p>{e.description}</p>}
+                        {e.description?.split("\n").map((line) => <p>{line}</p>)}
                     </li>
                 ))
             }

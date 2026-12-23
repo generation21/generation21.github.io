@@ -50,7 +50,7 @@ const display = (href: string) => href.replace(/^(mailto:|https?:\/\/)/, "");
                                 {e.title}
                                 <span class="role">{e.role}</span>
                             </h3>
-                            {e.description && <p>{e.description}</p>}
+                            {e.description?.split("\n").map((line) => <p>{line}</p>)}
                         </li>
                     ))
                 }
