@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 730" width="720" height="730" role="img" aria-labelledby="title desc">
     <title id="title">「신이 쌓는 세계」 점수 제출 검증 순서</title>
-    <desc id="desc">판을 시작하면 클라이언트가 서버에 세션을 요청하고, Functions가 Firestore에 1회용 세션을 만들어 세션 ID를 돌려준다. 판이 끝나면 세션 ID와 함께 점수를 제출하고, Functions가 트랜잭션 안에서 세션을 읽어 판정한다. 없거나 다른 사용자의 세션이면 거절하고, 이미 제출한 세션이면 저장해 둔 결과를 그대로 돌려주며, 처음 제출이면 점수·재화·리더보드를 갱신하고 세션에 결과를 기록한다. 클라이언트가 점수·리더보드·화폐 필드를 Firestore에 직접 쓰는 요청은 보안 규칙의 쓰기 허용 목록에서 거절된다.</desc>
+    <desc id="desc">판을 시작하면 클라이언트가 서버에 세션을 요청하고, Functions가 Firestore에 1회용 세션을 만들어 세션 ID를 돌려준다. 판이 끝나면 세션 ID와 함께 점수를 제출하고, Functions가 트랜잭션 안에서 세션을 읽어 판정한다. 없거나 다른 사용자의 세션이면 거절하고, 이미 제출한 세션이면 저장해 둔 결과를 그대로 돌려주며, 처음 제출이면 점수·재화·리더보드를 갱신하고 세션에 결과를 기록한다. 클라이언트가 점수·리더보드·화폐 필드를 Firestore에 직접 쓰는 요청은 보안 규칙에서 거절된다.</desc>
     <style>
         text { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; fill: #1c1c1e; }
         .name { font-size: 15px; font-weight: 600; }
@@ -103,5 +103,5 @@
     <text class="label-accent" x="290" y="665" text-anchor="middle">점수 · 리더보드 · 화폐 필드 직접 쓰기</text>
     <path class="blocked" d="M110 680 H592" />
     <path class="cross" d="M592 670 L612 690 M612 670 L592 690" />
-    <text class="label-accent" x="696" y="714" text-anchor="end">보안 규칙의 쓰기 허용 목록에서 거절</text>
+    <text class="label-accent" x="696" y="714" text-anchor="end">보안 규칙에서 거절</text>
 </svg>
