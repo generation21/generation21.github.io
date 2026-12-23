@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 856" width="720" height="856" role="img" aria-labelledby="title desc">
     <title id="title">「신이 쌓는 세계」 AI 코딩 에이전트 병렬 개발 흐름</title>
-    <desc id="desc">열린 이슈를 레인 배치 스킬이 파일 겹침과 의존 관계로 병렬 레인에 나눈다. 레인마다 worktree 하나에서 에이전트 세션이 코드를 고치고, 편집 뒤 훅이 자동으로 돈다. 검증 스크립트 게이트를 통과해야 PR을 만들고, 레인별 PR을 확인해 develop에 통합한다. 게이트는 정적 분석과 테스트, 서버 금지 패턴, 변경 기록 누락, 에셋 규격 위반을 막고, 검사 대상을 일부러 지워 게이트가 실제로 실패하는지도 확인했다.</desc>
+    <desc id="desc">열린 이슈를 레인 배치 스킬이 파일 겹침과 의존 관계로 병렬 레인에 나눈다. 레인마다 worktree 하나에서 에이전트 세션이 코드를 고치고, 편집 뒤 훅이 자동으로 돈다. 검증 스크립트 게이트를 돌린 뒤 PR을 만들고, 레인별 PR을 확인해 develop에 통합한다. 게이트는 정적 분석과 테스트, 서버 금지 패턴, 변경 기록 누락, 에셋 규격 위반을 막는다. 감사에서 아무것도 검사하지 못하던 서버 게이트 3곳을 찾아 고쳤고, HTTP 메서드 검사는 대상 코드를 일부러 지워 게이트가 실제로 실패하는지 확인했다.</desc>
     <style>
         text { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; fill: #1c1c1e; }
         .name { font-size: 15px; font-weight: 600; }
@@ -66,7 +66,7 @@
     <path class="line" d="M128 340 V362" marker-end="url(#arrow)" />
     <rect class="box-accent" x="24" y="364" width="208" height="56" rx="8" />
     <text class="name-accent" x="128" y="387" text-anchor="middle">검증 게이트</text>
-    <text class="sub" x="128" y="407" text-anchor="middle">통과해야 다음 단계로</text>
+    <text class="sub" x="128" y="407" text-anchor="middle">작업을 끝내기 전에 실행</text>
     <path class="line" d="M128 420 V442" marker-end="url(#arrow)" />
     <rect class="box" x="24" y="444" width="208" height="48" rx="8" />
     <text class="name" x="128" y="473" text-anchor="middle">PR</text>
@@ -82,7 +82,7 @@
     <path class="line" d="M360 340 V362" marker-end="url(#arrow)" />
     <rect class="box-accent" x="256" y="364" width="208" height="56" rx="8" />
     <text class="name-accent" x="360" y="387" text-anchor="middle">검증 게이트</text>
-    <text class="sub" x="360" y="407" text-anchor="middle">통과해야 다음 단계로</text>
+    <text class="sub" x="360" y="407" text-anchor="middle">작업을 끝내기 전에 실행</text>
     <path class="line" d="M360 420 V442" marker-end="url(#arrow)" />
     <rect class="box" x="256" y="444" width="208" height="48" rx="8" />
     <text class="name" x="360" y="473" text-anchor="middle">PR</text>
@@ -98,7 +98,7 @@
     <path class="line" d="M592 340 V362" marker-end="url(#arrow)" />
     <rect class="box-accent" x="488" y="364" width="208" height="56" rx="8" />
     <text class="name-accent" x="592" y="387" text-anchor="middle">검증 게이트</text>
-    <text class="sub" x="592" y="407" text-anchor="middle">통과해야 다음 단계로</text>
+    <text class="sub" x="592" y="407" text-anchor="middle">작업을 끝내기 전에 실행</text>
     <path class="line" d="M592 420 V442" marker-end="url(#arrow)" />
     <rect class="box" x="488" y="444" width="208" height="48" rx="8" />
     <text class="name" x="592" y="473" text-anchor="middle">PR</text>
@@ -124,6 +124,6 @@
     <text class="body" x="410" y="757">기획 문서를 고치고 변경 기록을 빠뜨림</text>
     <circle class="dot" cx="400" cy="778" r="3" />
     <text class="body" x="410" y="783">스킨 에셋 출력 규격 위반</text>
-    <text class="label-accent" x="28" y="814">게이트도 검증했다: 검사 대상을 일부러 지웠을 때 게이트가 실패하는지 확인</text>
-    <text class="label-accent" x="28" y="834">→ 아무것도 검사하지 못한 채 통과하던 서버 게이트 3곳을 고친 PR에서 확인</text>
+    <text class="label-accent" x="28" y="814">감사에서 아무것도 검사하지 못한 채 통과하던 서버 게이트 3곳을 찾아 고쳤다</text>
+    <text class="label-accent" x="28" y="834">→ HTTP 메서드 검사는 대상 코드를 일부러 지워, 게이트가 실패하는지 확인했다</text>
 </svg>
