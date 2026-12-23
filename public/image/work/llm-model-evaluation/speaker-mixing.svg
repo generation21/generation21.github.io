@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 556" width="720" height="556" role="img" aria-labelledby="title desc">
-    <title id="title">화자 혼입의 원인: 대본 텍스트와 턴 구조 비교</title>
-    <desc id="desc">수정 전에는 대화 기록을 「캐릭터: …」「사용자: …」 대본 텍스트로 이어 붙여 user 메시지 하나에 넣었고, 모델이 대본을 이어 쓰며 사용자 대사까지 만들었다. 수정 후에는 대화 기록을 user와 assistant 턴이 번갈아 쌓인 메시지 목록으로 넘겨 캐릭터 대사만 출력한다. 공통 LLM 클라이언트가 턴 목록을 만들고 공급자마다 역할 형식으로 바꾸며(Gemini는 model), 출력 형식 지시문은 system instruction 끝에 둔다.</desc>
+    <title id="title">대화 기록을 넘기는 방식: 대본 텍스트와 턴 구조</title>
+    <desc id="desc">수정 전에는 대화 기록을 「캐릭터: …」「사용자: …」 대본 텍스트로 이어 붙여 user 메시지 하나에 넣었고, 재현 스크립트에서 모델이 사용자 대사까지 만들었다. 수정 후에는 대화 기록을 user와 assistant 턴이 번갈아 쌓인 메시지 목록으로 넘긴다. 공통 LLM 클라이언트가 턴 목록을 만들고 공급자마다 역할 형식으로 바꾸며(Gemini는 model), 출력 형식 지시문은 system instruction 끝에 둔다.</desc>
     <style>
         text { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; fill: #1c1c1e; }
         .name { font-size: 15px; font-weight: 600; }
@@ -62,7 +62,7 @@
     <text class="body" x="28" y="310">캐릭터: 근처 카페는 어때?</text>
     <rect class="mark" x="22" y="322" width="324" height="30" rx="4" />
     <text class="body" x="28" y="342">사용자: 좋아, 가자!</text>
-    <text class="label-accent" x="16" y="388">✕ 대본을 이어 쓰며 사용자 대사까지 지어낸다</text>
+    <text class="label-accent" x="16" y="388">사용자 대사까지 지어낸 모습 (예시)</text>
 
     <!-- ===== 후 ===== -->
     <text class="name-accent" x="368" y="24">후 · 메시지 턴 구조</text>
@@ -100,7 +100,7 @@
     <rect class="chip-accent" x="376" y="294" width="84" height="20" rx="4" />
     <text class="code" x="418" y="308" text-anchor="middle">assistant</text>
     <text class="body" x="472" y="309">근처 카페는 어때?</text>
-    <text class="label-accent" x="368" y="350">✓ 캐릭터 대사만 출력한다</text>
+    <text class="label-accent" x="368" y="350">캐릭터 차례의 답만 요청한다</text>
 
     <!-- ===== 공통 클라이언트 ===== -->
     <line class="rule" x1="16" y1="414" x2="704" y2="414" />
