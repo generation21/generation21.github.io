@@ -195,7 +195,7 @@ blockquote,
 }
 
 .rows li {
-    grid-template-columns: 8rem 1fr;
+    grid-template-columns: 9.5rem 1fr;
     padding: 8px 0;
 }
 
