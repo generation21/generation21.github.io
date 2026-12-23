@@ -222,16 +222,6 @@
         "category": "Game"
     },
     {
-        "title": "Claude API 사내 코드 리뷰 봇",
-        "time": "2024.7 - 2024.7",
-        "task": "GitLab 댓글 & pre-commit 코드 리뷰",
-        "image": "image/project/ai-serving/code-review-bot.svg",
-        "teckStack": ["claude", "gitlab", "pre-commit"],
-        "summary": "Claude API로 GitLab 댓글과 pre-commit에서 코드를 리뷰하는 사내 봇을 만들었습니다.",
-        "from": "엔세이피아",
-        "category": "AI-Serving"
-    },
-    {
         "title": "디자이너용 AI 도구 고도화",
         "time": "2023.7 - 2024.8",
         "task": "Runpod Serverless 추론 & 테마 글로 이미지 검색",
